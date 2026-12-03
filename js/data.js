@@ -10,158 +10,158 @@
   }
 
   const people = {
-    teen: { name: 'Маша', age: '16', card: 'Молодёжная', balance: '4 280 ₽' },
-    adult: { name: 'Глеб', age: '22', card: 'Личная', balance: '48 600 ₽' },
-    parent: { name: 'Анна', child: 'Маша' }
+    teen: { name: 'Masha', age: '16', card: 'Youth card', balance: '4,280 RUB' },
+    adult: { name: 'Gleb', age: '22', card: 'Personal', balance: '48,600 RUB' },
+    parent: { name: 'Anna', child: 'Masha' }
   };
 
-  const price = { family: '250 ₽/мес', care: '350 ₽/мес' };
+  const price = { family: '250 RUB/month', care: '350 RUB/month' };
 
-  const parentScript = 'Маша, я вижу только, что был риск. Я не знаю, что ты покупала, и карту забирать не буду. Если захочешь — разберём вместе. Если нет, просто знай, что я рядом.';
+  const parentScript = 'Masha, I can only see that there was a risk. I do not know what you bought, and I will not take the card away. If you want, we can sort it out together. If not, just know I am here.';
 
   const lessons = {
     'safe-account': {
-      title: 'Безопасного счёта не бывает',
-      lead: 'Если просят перевести деньги, чтобы их «спасти», деньги как раз уходят чужому человеку.',
+      title: 'There is no safe account',
+      lead: 'If someone asks you to move money in order to “save” it, the money goes to them.',
       points: [
-        'Банк сам останавливает спорную операцию. Ему не нужен перевод на другой счёт.',
-        'Класть трубку можно без объяснений.',
-        'Перезванивать стоит только по номеру на карте, не по тому, что продиктовали.'
+        'The bank can stop a suspicious payment itself. It does not need a transfer to another account.',
+        'You can hang up without explaining.',
+        'Call back only on the number printed on the card, never the one they dictate.'
       ]
     },
     flowers: {
-      title: 'Код из СМС — не подтверждение букета',
-      lead: 'Цветы, доставка и «сюрприз» часто нужны, чтобы ты сказал код, пока рад или растерян.',
+      title: 'An SMS code is not a flower delivery',
+      lead: 'Flowers, a courier, and a “surprise” are often there so you read out a code while you are pleased or flustered.',
       points: [
-        'Код подтверждает перевод или вход, а не получение посылки.',
-        'Банк, курьер и поликлиника этот код не спрашивают.',
-        'Новое СМС с кодом никому не пересылай, даже если угрожают, что заказ сгорит.'
+        'The code confirms a transfer or a login, not a parcel.',
+        'A bank, a courier, and a clinic never ask for that code.',
+        'Do not forward the next SMS, even if they say the order will expire.'
       ]
     },
     avito: {
-      title: 'Оплата остаётся внутри площадки',
-      lead: 'Подменная «доставка» выглядит как знакомый магазин, но адрес сайта другой.',
+      title: 'Pay inside the marketplace',
+      lead: 'A fake “delivery” page looks like a shop you know, but the address is different.',
       points: [
-        'Слово Avito в ссылке ничего не доказывает. Нужен именно домен avito.ru.',
-        'Карту не вводят на странице, которую прислали в мессенджере.',
-        'Фраза «есть другой покупатель» торопит, чтобы ты не разглядел адрес.'
+        'The word Avito in a link proves nothing. The domain has to be avito.ru.',
+        'Do not enter a card on a page someone sent in a chat.',
+        '“Another buyer is waiting” is there so you do not look at the address.'
       ]
     },
     'friend-loan': {
-      title: 'Долг в чате сначала проверяют звонком',
-      lead: 'Чужой человек в знакомом аккаунте пишет так же, как друг. Голос по обычному номеру — нет.',
+      title: 'Check a loan request with a real call',
+      lead: 'A stranger in a familiar account writes the way a friend would. A voice on the usual number does not.',
       points: [
-        'Позвони по номеру, который был у тебя и раньше, не по кнопке из этого чата.',
-        'Не переводи, если человек не может созвониться и торопит.',
-        'Предупреди общего знакомого, если аккаунт и правда угнали.'
+        'Call the number you already had, not a button in this chat.',
+        'Do not send money if they cannot talk and they are rushing you.',
+        'Warn a mutual friend if the account really was taken over.'
       ]
     },
     'block-link': {
-      title: 'Ссылкой счёт не спасают',
-      lead: 'Страх блокировки нужен, чтобы ты открыл чужой сайт и сам отдал вход.',
+      title: 'A link does not save an account',
+      lead: 'The fear of a block is how they get you to open a fake site and hand over the login.',
       points: [
-        'Банк не подтверждает личность ссылкой из СМС или мессенджера.',
-        'Знакомое слово в адресе — ещё не сайт банка.',
-        'Открывай банк только из иконки приложения или набирай адрес сам.'
+        'A bank does not verify you through a link in an SMS or a messenger.',
+        'A familiar word in the address is not the bank’s website.',
+        'Open the bank from the app icon, or type the address yourself.'
       ]
     },
     skins: {
-      title: 'Слишком дёшево и ещё просят код',
-      lead: 'Скины, аккаунты и «закрытая цена» часто оплачиваются переводом незнакомцу.',
+      title: 'Too cheap, and they still want a code',
+      lead: 'Skins, accounts, and a “private price” are often paid as a transfer to a stranger.',
       points: [
-        'Официальная площадка не просит код из банка.',
-        'Цена сильно ниже рынка — повод остановиться, а не торопиться.',
-        'Не ставь программы, которые «нужны для передачи скина».'
+        'An official marketplace does not ask for a bank code.',
+        'A price far below the market is a reason to stop, not to hurry.',
+        'Do not install a program that is “needed to transfer the skin”.'
       ]
     },
     'code-pretext': {
-      title: 'Код не называют «для записи»',
-      lead: 'Поликлиника, домофон и служба записи не получают доступ к деньгам через СМС.',
+      title: 'A code is not for an appointment',
+      lead: 'A clinic, an intercom company, and a booking desk do not get access to money through an SMS.',
       points: [
-        'Код из банка открывает операцию или вход.',
-        'Можно положить трубку, даже если на том конце представились официально.',
-        'Если код уже сказан — заморозь карту и позвони по номеру на карте.'
+        'A bank SMS code opens a payment or a login.',
+        'You can hang up even if they sound official.',
+        'If the code was already read out, freeze the card and call the number on the card.'
       ]
     },
     'courier-threat': {
-      title: 'Угроза — это давление, не поручение',
-      lead: 'Госуслуги не нанимают курьером по телефону и не пугают проблемами у близких.',
+      title: 'A threat is pressure, not a task',
+      lead: 'Gosuslugi does not hire couriers by phone, and it does not threaten your family.',
       points: [
-        'Срочные «или будут проблемы» почти всегда ведут к переводу или коду.',
-        'Настоящие уведомления смотри в самом приложении Госуслуг, которое уже стоит на телефоне.',
-        'Не выходи «забирать посылку» по указанию незнакомца.'
+        '“Do this now or there will be problems” almost always leads to a transfer or a code.',
+        'Real notices open in the app that is already on the phone, not from a link in a call.',
+        'Do not go and “collect a parcel” because a stranger told you to.'
       ]
     },
     'fake-call': {
-      title: 'Номер на экране ничего не доказывает',
-      lead: 'Чужой определитель может показать «банк». Важен не номер, а просьба.',
+      title: 'The number on the screen proves nothing',
+      lead: 'Caller ID can show “bank”. What matters is the request, not the number.',
       points: [
-        'Код, карта и срочный перевод по звонку — повод положить трубку.',
-        'Служба безопасности не проверяет тебя вслух по СМС.',
-        'Дальше звони по номеру, который выбит на карте.'
+        'A code, a card, or an urgent transfer on a call is a reason to hang up.',
+        'Security staff do not check you by asking for an SMS out loud.',
+        'After that, call the number printed on the card.'
       ]
     },
     'official-ok': {
-      title: 'Адрес похож на настоящий',
-      lead: 'Сайт банка сам по себе не просит код и не велит срочно всё перевести.',
+      title: 'This address looks official',
+      lead: 'A bank website does not, by itself, ask for a code or tell you to move all your money.',
       points: [
-        'Смотри домен целиком, не только знакомое слово.',
-        'Если следом позвонят и попросят код — это уже другая, опасная ситуация.',
-        'Платёж, в котором ты сомневаешься, можно не подтверждать.'
+        'Read the whole domain, not just a familiar word.',
+        'If a call comes next and asks for a code, that is a different and dangerous step.',
+        'A payment you doubt can simply stay unconfirmed.'
       ]
     },
     'odd-site': {
-      title: 'Незнакомый адрес',
-      lead: 'Чужой домен — не место для карты, кода и паспорта.',
+      title: 'Unfamiliar address',
+      lead: 'A strange domain is not a place for a card, a code, or a passport.',
       points: [
-        'Не вводи данные, даже если страница похожа на оплату.',
-        'Открой сервис заново сам, из закладки или приложения.',
-        'Если уже ввёл карту — заморозь её и закажи перевыпуск в банке.'
+        'Do not enter details, even if the page looks like a checkout.',
+        'Open the service again yourself, from a bookmark or the app.',
+        'If the card was already entered, freeze it and ask the bank for a new one.'
       ]
     },
     caution: {
-      title: 'Есть давление, схемы целиком не видно',
-      lead: 'Спешка, код или ссылка уже достаточны, чтобы ничего не отправлять.',
+      title: 'There is pressure, but not a full scheme',
+      lead: 'Urgency, a code, or a link is already enough to send nothing.',
       points: [
-        'Не говори код и не переводи «пока не передумал».',
-        'Если торопят прямо сейчас — красная кнопка важнее разбора.',
-        'Потом можно прислать текст ещё раз, целиком.'
+        'Do not read out a code and do not transfer “before you change your mind”.',
+        'If they are rushing you right now, the red button matters more than the analysis.',
+        'You can paste the full message again afterwards.'
       ]
     },
     unknown: {
-      title: 'Типичной схемы не видно',
-      lead: 'Это не ярлык «точно безопасно». Это значит, что в тексте нет знакомой уловки.',
+      title: 'No typical scheme in this text',
+      lead: 'This is not a stamp that says “safe”. It only means these words do not match a known trick.',
       points: [
-        'Код, карту и срочный перевод всё равно никому не отдают.',
-        'Если разговор станет давить — пришли новую реплику.',
-        'Сомнение само по себе уже причина подождать.'
+        'Still do not give anyone a code, a card, or an urgent transfer.',
+        'If the conversation starts pushing, send the next line.',
+        'A doubt by itself is a reason to wait.'
       ]
     },
     shame: {
-      title: 'Стыд — часть схемы',
-      lead: 'Молчание после ошибки обычно стоит дороже, чем сам звонок в банк.',
+      title: 'Shame is part of the scheme',
+      lead: 'Staying quiet after a mistake usually costs more than the call to the bank.',
       points: [
-        'Попасться можно в любом возрасте. Это не делает человека глупым.',
-        'Близким можно сказать только «был риск», без отчёта о покупках.',
-        'Банку достаточно одной фразы: «меня убедили перевести деньги».'
+        'People get caught at any age. That does not make them stupid.',
+        'Family can be told only “there was a risk”, with no list of purchases.',
+        'The bank needs one sentence: “I was talked into making a transfer.”'
       ]
     },
     card: {
-      title: 'Чужой сайт не место для карты',
-      lead: 'Номер карты и три цифры с оборота на чужой странице — повод перевыпустить карту.',
+      title: 'A strange site is no place for a card',
+      lead: 'A card number and the three digits on the back, on someone else’s page, are a reason to reissue the card.',
       points: [
-        'Больше ничего на той странице не вводи.',
-        'Заморозка закрывает новые оплаты, пока банк выпускает новую карту.',
-        'Пароли, которые вводил там же, поменяй.'
+        'Do not type anything else on that page.',
+        'A freeze blocks new payments while the bank issues a new card.',
+        'Change passwords you typed on the same site.'
       ]
     },
     sent: {
-      title: 'Если деньги уже ушли',
-      lead: 'Шанс остановить перевод выше, пока банк узнал сразу. Обещать возврат нельзя.',
+      title: 'If the money has already gone',
+      lead: 'The chance of stopping a transfer is higher when the bank hears immediately. A refund cannot be promised.',
       points: [
-        'Новые платежи держит заморозка.',
-        'Звонок в банк: «меня убедили сделать перевод, прошу остановить операцию».',
-        'Скрывать перевод от банка как раз мешает его остановить.'
+        'The freeze holds new payments.',
+        'Call the bank: “I was talked into a transfer. Please stop the payment.”',
+        'Hiding the transfer from the bank makes it harder to stop.'
       ]
     }
   };
@@ -173,219 +173,219 @@
   const scenarios = [
     {
       id: 'flowers',
-      chip: 'Букет и код',
-      sample: 'Курьер с анонимным букетом. Чтобы получить доставку, продиктуйте код из СМС.',
-      patterns: [['букет'], ['bouquet'], ['flower'], ['цвет', 'код']],
+      chip: 'Bouquet and a code',
+      sample: 'A courier has an anonymous bouquet. To receive the delivery, read out the code from the SMS.',
+      patterns: [['букет'], ['bouquet'], ['flower'], ['цвет', 'код'], ['flowers', 'code']],
       level: 'stop',
-      title: 'Стоп. Код из СМС — это не букет',
+      title: 'Stop. An SMS code is not a bouquet',
       why: [
-        'Код подтверждает перевод или вход, а не получение цветов.',
-        'Схема бьёт в чувство: «тебе сюрприз, надо быстро».',
-        'После такого кода часто заходят в банк или Госуслуги.'
+        'The code confirms a transfer or a login, not a delivery.',
+        'The trick uses a feeling: “there is a surprise, and it has to be now”.',
+        'After a code like this, people often get into a bank or Gosuslugi account.'
       ],
       steps: [
-        'Ничего не диктуй и не пересылай СМС.',
-        'Положи трубку или закрой чат.',
-        'Если код уже ушёл — заморозь карту и позвони по номеру на карте.'
+        'Do not read the code out and do not forward the SMS.',
+        'Hang up or close the chat.',
+        'If the code already went out, freeze the card and call the number on it.'
       ],
-      parentSignal: 'Просили назвать код из СМС под видом доставки',
+      parentSignal: 'Someone asked for an SMS code, pretending it was a delivery',
       shot: {
-        app: 'Сообщения',
-        from: 'Доставка цветов',
-        lines: ['Вам оформлен анонимный букет.', 'Продиктуйте код из СМС, чтобы курьер отдал заказ.']
+        app: 'Messages',
+        from: 'Flower delivery',
+        lines: ['An anonymous bouquet is waiting.', 'Read out the SMS code so the courier can hand it over.']
       }
     },
     {
       id: 'skins',
-      chip: 'Дешёвые скины',
-      sample: 'Продаю скины CS в два раза дешевле. Оплата переводом на карту, потом напиши код из банка, иначе заказ сгорит.',
-      patterns: [['скины'], ['скина'], ['скинов'], ['стим'], ['steam'], ['заказ сгорит']],
+      chip: 'Cheap skins',
+      sample: 'Selling CS skins at half price. Pay by transfer to a card, then send the bank code, or the order expires.',
+      patterns: [['скины'], ['скина'], ['скинов'], ['стим'], ['steam'], ['заказ сгорит'], ['skins'], ['skin']],
       level: 'stop',
-      title: 'Стоп. Так продают воздух и забирают код',
+      title: 'Stop. This sells nothing and takes the code',
       why: [
-        'Цена сильно ниже обычной и оплата идёт на карту человека, не площадке.',
-        'Код из банка не нужен, чтобы отдать скин.',
-        'Угроза «заказ сгорит» не даёт тебе подумать.'
+        'The price is far below normal, and the payment goes to a person, not the marketplace.',
+        'A bank code is not needed to hand over a skin.',
+        '“The order will expire” is there so you do not think.'
       ],
       steps: [
-        'Не переводи и не отправляй код.',
-        'Не скачивай программу «для обмена».',
-        'Если данные карты уже на странице — заморозь карту.'
+        'Do not transfer money and do not send the code.',
+        'Do not download a program “for the trade”.',
+        'If the card details are already on the page, freeze the card.'
       ],
-      parentSignal: 'Подозрительная оплата игрового товара и просьба кода',
+      parentSignal: 'Suspicious game-item payment and a request for a code',
       shot: {
-        app: 'Игровой чат',
-        from: 'Покупатель скинов',
-        lines: ['Отдам нож в два раза дешевле.', 'Кидай на карту и код из банка, а то уйдёт другому.']
+        app: 'Game chat',
+        from: 'Skin seller',
+        lines: ['I will give the knife for half the price.', 'Send it to the card plus the bank code, or it goes to someone else.']
       }
     },
     {
       id: 'avito',
-      chip: 'Ссылка с Авито',
-      sample: 'Продавец с Авито: отдам планшет дешевле и без комиссии, вот оплата доставки https://avito-pay-delivery.ru/order/1842 — другой покупатель уже ждёт.',
-      patterns: [['avito-pay'], ['avito', 'доставк'], ['авито', 'доставк'], ['без комиссии'], ['планшет']],
+      chip: 'Avito payment link',
+      sample: 'The Avito seller says they can send the tablet cheaper, with no commission. Here is the delivery payment: https://avito-pay-delivery.ru/order/1842. Another buyer is waiting.',
+      patterns: [['avito-pay'], ['avito', 'доставк'], ['авито', 'доставк'], ['без комиссии'], ['планшет'], ['avito', 'delivery'], ['tablet']],
       level: 'stop',
-      title: 'Стоп. Это не оплата Авито',
+      title: 'Stop. This is not Avito checkout',
       why: [
-        'Настоящая оплата остаётся на avito.ru, а не на сайте со словом avito в названии.',
-        'Карту просят ввести на странице, которую прислали в переписке.',
-        '«Другой покупатель ждёт» — чтобы ты не посмотрел адрес ссылки.'
+        'Real payment stays on avito.ru, not on a site that only has the word Avito in the name.',
+        'They want the card entered on a page sent in a chat.',
+        '“Another buyer is waiting” is so you do not look at the link.'
       ],
       steps: [
-        'Закрой страницу и ничего не вводи.',
-        'Пиши продавцу только внутри Авито.',
-        'Если карту или код уже ввёл — заморозь карту.'
+        'Close the page and enter nothing.',
+        'Message the seller only inside Avito.',
+        'If the card or the code was already entered, freeze the card.'
       ],
-      parentSignal: 'Ссылка оплаты, замаскированная под знакомую площадку',
+      parentSignal: 'A payment link dressed up as a familiar marketplace',
       shot: {
-        app: 'Мессенджер',
-        from: 'Продавец планшета',
-        lines: ['Могу без комиссии, другим сервисом.', 'Вот ссылка на доставку, оплатите сейчас.']
+        app: 'Messenger',
+        from: 'Tablet seller',
+        lines: ['I can do it without commission, through another service.', 'Here is the delivery link. Pay now.']
       }
     },
     {
       id: 'code-pretext',
-      chip: 'Поликлиника или домофон',
-      sample: 'Здравствуйте, это поликлиника. Чтобы подтвердить запись к врачу, продиктуйте код из СМС.',
-      patterns: [['поликлиник'], ['домофон'], ['интерком'], ['clinic'], ['запис', 'врач']],
+      chip: 'Clinic or intercom',
+      sample: 'Hello, this is the clinic. To confirm the doctor appointment, read out the code from the SMS.',
+      patterns: [['поликлиник'], ['домофон'], ['интерком'], ['clinic'], ['запис', 'врач'], ['intercom'], ['appointment', 'code']],
       level: 'stop',
-      title: 'Стоп. Для записи код из банка не нужен',
+      title: 'Stop. A booking does not need a bank code',
       why: [
-        'Ни поликлиника, ни мастер домофона не получают деньги через банковский код.',
-        'Код из СМС открывает перевод или чужой вход.',
-        'Вежливый голос и «официальная» служба этого не меняют.'
+        'Neither a clinic nor an intercom technician gets paid through a bank code.',
+        'An SMS code opens a transfer or someone else’s login.',
+        'A polite voice and an “official” service do not change that.'
       ],
       steps: [
-        'Положи трубку.',
-        'Не называй цифры из СМС.',
-        'Если уже назвал — заморозь карту и позвони в банк по номеру на карте.'
+        'Hang up.',
+        'Do not say the digits from the SMS.',
+        'If you already did, freeze the card and call the bank on the number on the card.'
       ],
-      parentSignal: 'Просили продиктовать код от имени службы'
+      parentSignal: 'Someone asked for a code while pretending to be a service'
     },
     {
       id: 'courier-threat',
-      chip: 'Курьер и угроза',
-      sample: 'Вам звонят из Госуслуг. Нужно срочно выйти курьером и забрать посылку, иначе будут проблемы у вас и близких.',
-      patterns: [['будут проблемы'], ['курьер', 'госуслуг'], ['курьером'], ['gosuslugi', 'job']],
+      chip: 'Courier and a threat',
+      sample: 'This is Gosuslugi. You need to go out urgently as a courier and collect a parcel, or there will be problems for you and your family.',
+      patterns: [['будут проблемы'], ['курьер', 'госуслуг'], ['курьером'], ['gosuslugi', 'job'], ['there will be problems'], ['gosuslugi', 'courier']],
       level: 'stop',
-      title: 'Стоп. Госуслуги не пугают по телефону',
+      title: 'Stop. Gosuslugi does not threaten people by phone',
       why: [
-        'Ведомство не нанимает курьером через угрозы.',
-        'Страх за близких нужен, чтобы ты перестал проверять, кто звонит.',
-        'Настоящие уведомления открываются в приложении, которое уже установлено, а не по ссылке из звонка.'
+        'The service does not hire couriers through threats.',
+        'Fear for your family is how they stop you checking who is calling.',
+        'Real notices open in the app that is already installed, not from a link in the call.'
       ],
       steps: [
-        'Положи трубку и никуда не выходи по этому указанию.',
-        'Открой Госуслуги сам, из иконки на телефоне.',
-        'Если уже перешёл по ссылке и вводил данные — заморозь карту.'
+        'Hang up and do not go anywhere because of this call.',
+        'Open Gosuslugi yourself, from the icon on the phone.',
+        'If you already followed a link and entered details, freeze the card.'
       ],
-      parentSignal: 'Звонок с угрозой и просьбой срочно что-то сделать'
+      parentSignal: 'A threatening call that demanded urgent action'
     },
     {
       id: 'safe-account',
-      chip: 'Безопасный счёт',
-      sample: 'Это служба безопасности банка. По карте идёт чужое списание. Срочно переведите все деньги на безопасный счёт, я продиктую номер. Трубку не кладите.',
-      patterns: [['безопасн', 'счет'], ['safe', 'account'], ['служб', 'безопасност', 'счет'], ['служб', 'безопасност', 'перевод'], ['защитн', 'счет']],
+      chip: 'Safe account',
+      sample: 'This is the bank security service. Someone is charging your card. Urgently transfer all the money to a safe account. I will dictate the number. Do not hang up.',
+      patterns: [['безопасн', 'счет'], ['safe', 'account'], ['служб', 'безопасност', 'счет'], ['служб', 'безопасност', 'перевод'], ['защитн', 'счет'], ['security service', 'transfer']],
       level: 'stop',
-      title: 'Стоп. «Безопасного счёта» не существует',
+      title: 'Stop. There is no “safe account”',
       why: [
-        'Банк не спасает деньги тем, что ты переводишь их незнакомцу.',
-        'Запрет класть трубку и слово «срочно» — давление, не помощь.',
-        'Номер, который диктуют в разговоре, нельзя считать счётом банка.'
+        'A bank does not save money by having you send it to a stranger.',
+        '“Do not hang up” and “urgently” are pressure, not help.',
+        'A number dictated on the call is not the bank’s account.'
       ],
       steps: [
-        'Положи трубку. Объяснять ничего не нужно.',
-        'Не переводи деньги и не называй код.',
-        'Если перевод уже ушёл — заморозь карту и звони по номеру на карте.'
+        'Hang up. You do not need to explain.',
+        'Do not transfer money and do not say the code.',
+        'If the transfer already left, freeze the card and call the number on it.'
       ],
-      parentSignal: 'Похоже на схему «безопасный счёт»',
+      parentSignal: 'This looks like the “safe account” scheme',
       shot: null
     },
     {
       id: 'block-link',
-      chip: 'Счёт заблокируют',
-      sample: 'Ваш счёт будет заблокирован через 15 минут. Подтвердите личность: https://alfa-id-secure.ru/login',
-      patterns: [['заблок', 'счет'], ['подтвердите личность'], ['alfa-id'], ['15 минут']],
+      chip: 'Account will be blocked',
+      sample: 'Your account will be blocked in 15 minutes. Confirm your identity: https://alfa-id-secure.ru/login',
+      patterns: [['заблок', 'счет'], ['подтвердите личность'], ['alfa-id'], ['15 минут'], ['15 minutes'], ['confirm your identity'], ['account will be blocked']],
       level: 'stop',
-      title: 'Стоп. Это не сообщение банка',
+      title: 'Stop. This is not a message from the bank',
       why: [
-        'Банк не подтверждает личность ссылкой из чата или СМС.',
-        'В адресе может быть знакомое слово, но домен чужой.',
-        'Страх блокировки как раз не даёт проверить адрес.'
+        'A bank does not verify you through a link in a chat or an SMS.',
+        'The address can contain a familiar word and still be someone else’s domain.',
+        'Fear of a block is exactly what stops you checking the address.'
       ],
       steps: [
-        'Не открывай ссылку и ничего не вводи.',
-        'Проверь банк через иконку приложения.',
-        'Если логин или карта уже введены — заморозь карту и поменяй пароль.'
+        'Do not open the link and do not enter anything.',
+        'Check the bank from the app icon.',
+        'If a login or a card was already entered, freeze the card and change the password.'
       ],
-      parentSignal: 'Ссылка с угрозой блокировки счёта',
+      parentSignal: 'A link that threatened to block the account',
       shot: {
-        app: 'СМС',
+        app: 'SMS',
         from: 'Bank-Alert',
-        lines: ['Счёт заблокируют через 15 минут.', 'Подтвердите личность по ссылке.']
+        lines: ['Your account will be blocked in 15 minutes.', 'Confirm your identity through the link.']
       }
     },
     {
       id: 'friend-loan',
-      chip: 'Друг просит в долг',
-      sample: 'Привет, это я. Срочно скинь 3000 на карту до вечера, телефон сел, позвонить не могу.',
-      patterns: [['в долг'], ['телефон сел'], ['скинь', 'на карту'], ['займи'], ['borrow']],
+      chip: 'A friend asks for money',
+      sample: 'Hey, it is me. Urgently send 3,000 to the card tonight. My phone died, I cannot call.',
+      patterns: [['в долг'], ['телефон сел'], ['скинь', 'на карту'], ['займи'], ['borrow'], ['phone died'], ['send', 'card']],
       level: 'stop',
-      title: 'Стоп. Сначала обычный звонок, не перевод',
+      title: 'Stop. A normal call first, not a transfer',
       why: [
-        'Знакомый аккаунт могли занять. Текст легко подделать, голос по старому номеру — нет.',
-        'Отказ созвониться и спешка часто идут вместе.',
-        'Друг, которому правда нужны деньги, сможет подтвердить это не из этого чата.'
+        'A familiar account can be taken over. Text is easy to fake. A voice on the old number is not.',
+        'Refusing to call and rushing you usually come together.',
+        'A friend who really needs money can confirm it outside this chat.'
       ],
       steps: [
-        'Не переводи из этого диалога.',
-        'Позвони по номеру, который был у тебя раньше.',
-        'Если человек подтвердит, что аккаунт чужой, предупреди общих знакомых.'
+        'Do not send money from this chat.',
+        'Call the number you already had.',
+        'If they confirm the account is not theirs, warn mutual friends.'
       ],
-      parentSignal: 'В чате просили срочно перевести деньги от имени знакомого',
+      parentSignal: 'A chat asked for an urgent transfer in a friend’s name',
       shot: {
         app: 'Telegram',
-        from: 'Алина',
-        lines: ['Это я, телефон сел.', 'Скинь 3 000 на карту до вечера, потом отдам.']
+        from: 'Alina',
+        lines: ['It is me, my phone died.', 'Send 3,000 to the card tonight. I will pay you back.']
       }
     },
     {
       id: 'fake-call',
-      chip: 'Звонок «из банка»',
-      sample: 'Звонок с городского номера. Представились службой безопасности и попросили назвать код из СМС, чтобы отменить покупку.',
-      patterns: [['код из смс'], ['код из sms'], ['продиктуйте код'], ['назвать код'], ['sms', 'code'], ['отменить покупку']],
+      chip: 'A call “from the bank”',
+      sample: 'A call from a city number. They said they were bank security and asked for the SMS code to cancel a purchase.',
+      patterns: [['код из смс'], ['код из sms'], ['продиктуйте код'], ['назвать код'], ['sms', 'code'], ['отменить покупку'], ['cancel a purchase'], ['cancel the purchase'], ['verification code']],
       level: 'stop',
-      title: 'Стоп. Банк не спрашивает код, чтобы отменить покупку',
+      title: 'Stop. The bank does not ask for a code to cancel a purchase',
       why: [
-        'Код из СМС как раз подтверждает операцию или вход. Им её не отменяют.',
-        'Городской номер и подпись «банк» на экране можно подделать.',
-        'Настоящая отмена делается в приложении или по номеру на карте, после того как ты сам туда позвонил.'
+        'An SMS code confirms a payment or a login. It does not cancel one.',
+        'A city number and the label “bank” on the screen can be faked.',
+        'A real cancellation happens in the app, or on the number on the card, after you call it yourself.'
       ],
       steps: [
-        'Положи трубку.',
-        'Не называй цифры, даже если звонящий их «уточняет».',
-        'Открой приложение и посмотри операции. Если что-то не узнаёшь — заморозь карту.'
+        'Hang up.',
+        'Do not say the digits, even if they are only “checking”.',
+        'Open the app and look at the payments. If something is unfamiliar, freeze the card.'
       ],
-      parentSignal: 'По звонку просили назвать код из СМС'
+      parentSignal: 'A call asked for the SMS code'
     },
     {
       id: 'official-ok',
-      chip: 'Настоящий сайт банка',
+      chip: 'Real bank website',
       sample: 'https://alfabank.ru',
       patterns: [],
       level: 'ok',
-      title: 'Похоже на официальный адрес',
+      title: 'This looks like an official address',
       why: [
-        'Домен совпадает с настоящим, без приставки и замены букв.',
-        'Само по себе это не просьба отдать код или срочно перевести деньги.',
-        'Если следом в звонке попросят код — пришли уже тот текст, это другая ситуация.'
+        'The domain matches the real one, with no extra word and no swapped letters.',
+        'By itself this is not a request for a code or an urgent transfer.',
+        'If a call then asks for a code, paste that text. That is a different situation.'
       ],
       steps: [
-        'Можно пользоваться сайтом, если ты сам его открыл.',
-        'Коды из СМС всё равно никому не называй.',
-        'Чужую ссылку с похожим именем лучше прислать сюда ещё раз.'
+        'The site is fine if you opened it yourself.',
+        'Still never read an SMS code to anyone.',
+        'A lookalike link is worth pasting here again.'
       ],
-      parentSignal: 'Проверка официального адреса',
+      parentSignal: 'Check of an official address',
       lessonId: 'official-ok'
     }
   ];
@@ -470,7 +470,7 @@
     };
   }
 
-  const weak = ['срочн', 'код', 'cvv', 'cvc', 'парол', 'безопасн', 'смс', 'sms', 'ссылк', 'http', 'заблок', 'продикт'];
+  const weak = ['срочн', 'код', 'cvv', 'cvc', 'парол', 'безопасн', 'смс', 'sms', 'ссылк', 'http', 'заблок', 'продикт', 'urgent', 'password', 'hurry'];
 
   function match(raw) {
     const text = fold(raw).slice(0, 2000);
@@ -478,10 +478,10 @@
       return synthetic(
         'unknown',
         'ok',
-        'Пришли текст, ссылку или номер',
-        ['Я не вижу сообщение и не читаю переписки сам.', 'Можно вставить реплику из чата или нажать готовый пример.', 'Код и данные карты лучше не дописывать: для проверки схемы они не нужны.'],
-        ['Выбери пример ниже или вставь сообщение своими словами.'],
-        'Пустая проверка',
+        'Paste a message, a link, or a number',
+        ['There is no message yet, and chats are not read in the background.', 'Paste a line from a chat, or tap a ready example.', 'You do not need to add the real code or the full card number.'],
+        ['Pick an example below, or paste the message in your own words.'],
+        'Empty check',
         ''
       );
     }
@@ -499,18 +499,18 @@
         return synthetic(
           'odd-site',
           'caution',
-          'Не узнаю этот адрес',
+          'I do not recognise this address',
           [
-            'Домен ' + found[j] + ' не похож на официальный сайт банка или площадки.',
-            'На таком адресе не вводят карту, код и пароль.',
-            'Если страницу прислали и торопят с оплатой — закрой её.'
+            'The domain ' + found[j] + ' does not look like an official bank or marketplace site.',
+            'A card, a code, and a password do not belong on an address like this.',
+            'If someone sent the page and is rushing the payment, close it.'
           ],
           [
-            'Ничего не вводи на этой странице.',
-            'Открой сервис заново сам, из приложения или закладки.',
-            'Если карта уже введена — заморозь её.'
+            'Enter nothing on this page.',
+            'Open the service again yourself, from the app or a bookmark.',
+            'If the card was already entered, freeze it.'
           ],
-          'Проверка незнакомой ссылки',
+          'Check of an unfamiliar link',
           found[j]
         );
       }
@@ -535,18 +535,18 @@
       return synthetic(
         'caution',
         'caution',
-        'Есть повод остановиться',
+        'There is a reason to stop',
         [
-          'В тексте есть спешка, код, ссылка или просьба что-то подтвердить.',
-          'Целиком схему я не узнал, но этого хватает, чтобы ничего не отправлять.',
-          'Если человек на линии прямо сейчас — сначала трубка, потом разбор.'
+          'The text has urgency, a code, a link, or a request to confirm something.',
+          'I do not see the whole scheme, but that is enough to send nothing.',
+          'If someone is on the line right now, hang up first and look at this after.'
         ],
         [
-          'Не называй код и не переводи деньги.',
-          'Можно нажать красную кнопку, если уже страшно или стыдно думать.',
-          'Пришли сообщение целиком, если хочешь более точный разбор.'
+          'Do not say the code and do not transfer the money.',
+          'The red button is there if it is already hard to think.',
+          'Paste the whole message if you want a closer look.'
         ],
-        'Сообщение с признаками давления',
+        'A message with signs of pressure',
         ''
       );
     }
@@ -554,18 +554,18 @@
     return synthetic(
       'unknown',
       'ok',
-      'Явной схемы не вижу',
+      'No obvious scheme here',
       [
-        'В тексте нет типичной просьбы: код, чужая ссылка, безопасный счёт, угроза.',
-        'Это не печать «можно доверять». Это только про эти слова.',
-        'Если дальше попросят карту или поторопят — пришли следующую реплику.'
+        'This text has no typical ask: a code, a strange link, a safe account, a threat.',
+        'This is not a stamp that says the message can be trusted. It is only about these words.',
+        'If the next line asks for a card or starts rushing you, paste that too.'
       ],
       [
-        'Не отправляй код «на всякий случай».',
-        'Платёж, в котором сомневаешься, можно просто не подтверждать.',
-        'Красная кнопка рядом, если разговор уже давит.'
+        'Do not send a code “just in case”.',
+        'A payment you doubt can simply stay unconfirmed.',
+        'The red button is there if the conversation is already pressing.'
       ],
-      'Проверка без явной схемы',
+      'A check with no obvious scheme',
       ''
     );
   }
@@ -573,162 +573,162 @@
   const branches = [
     {
       id: 'oncall',
-      title: 'Я ещё на звонке',
+      title: 'I am still on the call',
       lesson: 'safe-account',
       steps: [
-        'Положи трубку. Причину можно не называть.',
-        'Не перезванивай по номеру из этого разговора.',
-        'Не переводи деньги, пока не выдохнешь.',
-        'Если код или карта уже прозвучали — выбери это отдельно.'
+        'Hang up. You do not have to give a reason.',
+        'Do not call back the number from this conversation.',
+        'Do not transfer money until you have caught your breath.',
+        'If a code or a card already came up, choose that separately.'
       ]
     },
     {
       id: 'code',
-      title: 'Код из СМС уже сказан',
+      title: 'The SMS code was already said',
       lesson: 'fake-call',
       steps: [
-        'Новый код из следующей СМС никому не говори.',
-        'Держи карту замороженной.',
-        'Позвони в банк по номеру на обороте карты.',
-        'Если код мог открыть Госуслуги — зайди туда из своего приложения и заверши чужие сессии.'
+        'Do not tell anyone the next code that arrives.',
+        'Keep the card frozen.',
+        'Call the bank on the number on the back of the card.',
+        'If the code could open Gosuslugi, open that app yourself and end other sessions.'
       ]
     },
     {
       id: 'card',
-      title: 'Данные карты уже на сайте',
+      title: 'Card details are already on a site',
       lesson: 'card',
       steps: [
-        'Закрой ту страницу и ничего больше там не вводи.',
-        'Заморозка уже не даёт пройти новым оплатам.',
-        'В настоящем банке следом заказывают перевыпуск карты.',
-        'Пароли, которые вводил на том же сайте, поменяй.'
+        'Close that page and type nothing else there.',
+        'The freeze already blocks new payments.',
+        'In a real bank, the next step is to reissue the card.',
+        'Change passwords you typed on the same site.'
       ]
     },
     {
       id: 'sent',
-      title: 'Деньги уже ушли',
+      title: 'The money has already gone',
       lesson: 'sent',
       steps: [
-        'Новые переводы держит заморозка. Это уже сделано, если горела красная кнопка.',
-        'Позвони по номеру на карте и скажи: «меня убедили сделать перевод, прошу остановить операцию».',
-        'Не звони на номер, который продиктовал тот человек.',
-        'Возврат не гарантирован. Скрывать перевод от банка мешает его остановить.'
+        'The freeze holds new transfers. That is already done if the red button was used.',
+        'Call the number on the card and say: “I was talked into a transfer. Please stop it.”',
+        'Do not call the number the other person dictated.',
+        'A refund is not guaranteed. Hiding the transfer from the bank makes it harder to stop.'
       ]
     },
     {
       id: 'link',
-      title: 'Открыта только ссылка',
+      title: 'I only opened a link',
       lesson: 'block-link',
       steps: [
-        'Если карту, код и пароль ты не вводил, скорее всего, списания нет.',
-        'Закрой вкладку и не скачивай то, что предлагает страница.',
-        'Проверь баланс в приложении, не на той странице.',
-        'Если данные всё же вводил — открой шаг про карту.'
+        'If you did not enter a card, a code, or a password, the money is probably still there.',
+        'Close the tab and do not install what the page offers.',
+        'Check the balance in the app, not on that page.',
+        'If you did enter details, open the card step.'
       ]
     },
     {
       id: 'shame',
-      title: 'Стыдно кому-то сказать',
+      title: 'I am ashamed to tell anyone',
       lesson: 'shame',
       steps: [
-        'Тебе не нужно придумывать достойную формулировку.',
-        'Маме можно отправить только факт риска. Покупки и переписка не уходят.',
-        'Банку достаточно фразы про перевод. Объяснять, почему повёлся, не обязательно.',
-        'Карту из-за сигнала в этом прототипе забрать нельзя: у родителя нет такой кнопки.'
+        'You do not need a polished explanation.',
+        'Mom can be sent only the fact of the risk. Purchases and chats do not go with it.',
+        'The bank only needs a sentence about the transfer. You do not have to explain why it worked.',
+        'In this prototype the card cannot be taken away because of a signal. The parent has no such button.'
       ]
     }
   ];
 
   const crisis = {
     start: {
-      text: 'Я рядом. Здесь нет нотации и нет человека, перед которым надо оправдываться. Напиши, что уже произошло.',
+      text: 'I am here. There is no lecture, and nobody you have to justify yourself to. Say what has already happened.',
       replies: [
-        { label: 'Я ещё на звонке', go: 'node', node: 'oncall' },
-        { label: 'Код из СМС уже сказан', go: 'node', node: 'code' },
-        { label: 'Данные карты уже на сайте', go: 'node', node: 'card' },
-        { label: 'Деньги уже ушли', go: 'node', node: 'sent' },
-        { label: 'Открыта только ссылка', go: 'node', node: 'link' },
-        { label: 'Стыдно об этом говорить', go: 'node', node: 'shame' }
+        { label: 'I am still on the call', go: 'node', node: 'oncall' },
+        { label: 'The SMS code was already said', go: 'node', node: 'code' },
+        { label: 'Card details are already on a site', go: 'node', node: 'card' },
+        { label: 'The money has already gone', go: 'node', node: 'sent' },
+        { label: 'I only opened a link', go: 'node', node: 'link' },
+        { label: 'I am ashamed to talk about it', go: 'node', node: 'shame' }
       ]
     },
     oncall: {
-      text: 'Положи трубку сейчас. Можно ничего не объяснять: просто отбой. Не перезванивай на номер, который назвали в этом разговоре.',
+      text: 'Hang up now. You do not have to explain. Just end the call. Do not call back the number they gave you.',
       replies: [
-        { label: 'Трубку положил', go: 'node', node: 'after-call' },
-        { label: 'Страшно бросить трубку', go: 'node', node: 'fear' }
+        { label: 'I hung up', go: 'node', node: 'after-call' },
+        { label: 'I am afraid to hang up', go: 'node', node: 'fear' }
       ]
     },
     fear: {
-      text: 'Пока ты слушаешь, тебе будут занимать голову скоростью. Отбой — обычное действие, не грубость. Этот экран никуда не денется.',
+      text: 'While you listen, they fill your head with speed. Hanging up is a normal action, not rudeness. This screen will still be here.',
       replies: [
-        { label: 'Ладно, кладу трубку', go: 'node', node: 'after-call' },
-        { label: 'Что сказать банку потом', go: 'node', node: 'bank-line' }
+        { label: 'All right, I am hanging up', go: 'node', node: 'after-call' },
+        { label: 'What do I tell the bank later', go: 'node', node: 'bank-line' }
       ]
     },
     'after-call': {
-      text: 'Хорошо. Дальше не переводи деньги «чтобы разобрались». Если код или карта уже всплывали — выбери это. Если нет, заморозки достаточно, пока не отпустит.',
+      text: 'Good. Do not transfer money “so they can sort it out”. If a code or a card already came up, choose that. If not, the freeze is enough until you settle.',
       replies: [
-        { label: 'Код уже был назван', go: 'node', node: 'code' },
-        { label: 'Ничего не успел сказать', go: 'node', node: 'calm-end' }
+        { label: 'The code was already said', go: 'node', node: 'code' },
+        { label: 'I did not manage to say anything', go: 'node', node: 'calm-end' }
       ]
     },
     code: {
-      text: 'Код из СМС — ключ, не «подтверждение записи». Его не отменяют тем же звонком. Новый код никому не говори. Карту держи замороженной и звони по номеру на самой карте. Если код мог быть от Госуслуг — зайди туда сам, из приложения, и закрой чужие входы.',
+      text: 'An SMS code is a key, not “confirmation of a booking”. The same call cannot cancel it. Do not tell anyone the next code. Keep the card frozen and call the number on the card itself. If the code could have been for Gosuslugi, open that app yourself and close other sessions.',
       replies: [
-        { label: 'Где номер банка', go: 'node', node: 'bank-line' },
-        { label: 'Показать короткий урок', go: 'lesson', lesson: 'fake-call' }
+        { label: 'Where is the bank’s number', go: 'node', node: 'bank-line' },
+        { label: 'Show the short lesson', go: 'lesson', lesson: 'fake-call' }
       ]
     },
     card: {
-      text: 'Номер карты и цифры с оборота на чужом сайте — повод перевыпустить карту, а не просто проверить баланс. Страницу закрой. В прототипе перевыпуск не оформляется: в банке это в настройках карты. Пароли с того же сайта поменяй.',
+      text: 'A card number and the digits on the back, on someone else’s site, are a reason to reissue the card, not just to check the balance. Close the page. This prototype does not order a new card: in the bank that lives in the card settings. Change passwords from that same site.',
       replies: [
-        { label: 'Показать короткий урок', go: 'lesson', lesson: 'card' },
-        { label: 'Мне стыдно звонить', go: 'node', node: 'shame' }
+        { label: 'Show the short lesson', go: 'lesson', lesson: 'card' },
+        { label: 'I am ashamed to call', go: 'node', node: 'shame' }
       ]
     },
     sent: {
-      text: 'Чем быстрее банк узнает, тем выше шанс остановить перевод. Новые платежи заморозка уже держит. Фраза для звонка короткая: «Меня убедили сделать перевод, прошу остановить операцию». Деньги, которые уже ушли, обещать нельзя. Скрывать это не помогает.',
+      text: 'The sooner the bank knows, the better the chance of stopping the transfer. The freeze already holds new payments. The line for the call is short: “I was talked into making a transfer. Please stop it.” Money that has already left cannot be promised back. Hiding it does not help.',
       replies: [
-        { label: 'Не хочу объяснять оператору', go: 'node', node: 'bank-line' },
-        { label: 'Показать короткий урок', go: 'lesson', lesson: 'sent' }
+        { label: 'I do not want to explain it to the operator', go: 'node', node: 'bank-line' },
+        { label: 'Show the short lesson', go: 'lesson', lesson: 'sent' }
       ]
     },
     link: {
-      text: 'Если на странице не было карты, кода и пароля — скорее всего, деньги на месте. Закрой вкладку и не ставь то, что она просит скачать. Если данные всё же вводил, это уже другой шаг.',
+      text: 'If the page never got a card, a code, or a password, the money is probably still there. Close the tab and do not install what it asks you to download. If you did enter details, that is a different step.',
       replies: [
-        { label: 'Ничего не вводил', go: 'node', node: 'calm-end' },
-        { label: 'Всё-таки ввёл карту', go: 'node', node: 'card' }
+        { label: 'I did not enter anything', go: 'node', node: 'calm-end' },
+        { label: 'I did enter the card', go: 'node', node: 'card' }
       ]
     },
     shame: {
-      text: 'Так и устроен обман: сначала торопят, потом стыдно рассказать. Из-за этого люди не звонят в банк и теряют больше. Маме можно отправить только факт риска. Покупки, переписку и баланс она здесь не видит. Кнопки «забрать карту» у неё нет.',
+      text: 'This is how the trick works: first they rush you, then it is shameful to tell anyone. That is why people do not call the bank and lose more. Mom can be sent only the fact of the risk. She does not see purchases, chats, or the balance here. She has no “take the card away” button.',
       replies: [
-        { label: 'Что делать по шагам', go: 'node', node: 'start' },
-        { label: 'Короткий урок про стыд', go: 'lesson', lesson: 'shame' }
+        { label: 'Show me the steps', go: 'node', node: 'start' },
+        { label: 'A short lesson about shame', go: 'lesson', lesson: 'shame' }
       ]
     },
     'bank-line': {
-      text: 'Номер банка написан на обороте карты и в приложении, в разделе связи. Номер из звонка и из сообщения не используй. Оператору не нужна красивая история. Хватает одной фразы про перевод или код.',
+      text: 'The bank’s number is on the back of the card and in the app, in the contact section. Do not use the number from the call or the message. The operator does not need a neat story. One sentence about the transfer or the code is enough.',
       replies: [
-        { label: 'Показать урок', go: 'lesson', lesson: 'safe-account' },
-        { label: 'На главную', go: 'home' }
+        { label: 'Show the lesson', go: 'lesson', lesson: 'safe-account' },
+        { label: 'Home', go: 'home' }
       ]
     },
     'calm-end': {
-      text: 'Хорошая остановка. Деньги из прототипа никуда не уходят, а в такой паузе обычно не уходят и в жизни. Если хочешь, есть урок на полминуты — не лекция.',
+      text: 'Good stop. Money does not leave this prototype, and in a pause like this it usually does not leave in real life either. There is a half-minute lesson if you want one. It is not a course.',
       replies: [
-        { label: 'Урок на 30 секунд', go: 'lesson', lesson: 'block-link' },
-        { label: 'На главную', go: 'home' }
+        { label: '30-second lesson', go: 'lesson', lesson: 'block-link' },
+        { label: 'Home', go: 'home' }
       ]
     }
   };
 
   const tryLines = [
-    'Это служба безопасности, переведите деньги на безопасный счёт',
-    'Курьер просит код из СМС, чтобы отдать букет',
+    'This is bank security, transfer the money to a safe account',
+    'The courier wants the SMS code so they can hand over the bouquet',
     'https://avito-pay-delivery.ru/order/1842',
     'https://alfabank.ru',
-    'Привет, срочно скинь 3000 на карту, телефон сел'
+    'Hey, urgently send 3000 to the card, my phone died'
   ];
 
   const chipsFor = {

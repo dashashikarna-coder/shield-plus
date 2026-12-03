@@ -2,7 +2,7 @@
 
 (function () {
   const D = window.ShieldData;
-  const KEY = 'shield-plus-mvp-v1';
+  const KEY = 'shield-plus-mvp-v2';
   const screens = ['home', 'check', 'pay', 'panic', 'steps', 'crisis', 'lesson', 'family', 'more', 'plan', 'guide'];
 
   const app = document.getElementById('app');
@@ -127,10 +127,10 @@
 
   function when(ts) {
     const date = new Date(ts);
-    const time = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' }).format(date);
+    const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(date);
     const today = new Date().toDateString() === date.toDateString();
-    if (today) return 'сегодня, ' + time;
-    return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(date) + ', ' + time;
+    if (today) return 'today, ' + time;
+    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(date) + ', ' + time;
   }
 
   function dial() {
@@ -167,7 +167,7 @@
     const presetItem = preset ? D.byId(preset) : null;
     const text = String(query || (presetItem ? presetItem.sample : '')).trim();
     if (!text) {
-      toast('Вставь текст или выбери пример');
+      toast('Paste some text or pick an example');
       return;
     }
     state.thread.push({ role: 'user', text: text });
@@ -200,26 +200,26 @@
     else state.frozenTeen = false;
     state.armUnfreeze = false;
     state.settled = true;
-    toast('Заморозка снята');
+    toast('Freeze lifted');
     go('home');
   }
 
   function shareFreeze() {
     const who = actor();
     if (who === 'teen' && !state.familyOn) {
-      toast('Семейный контур выключен');
+      toast('Family circuit is off');
       return;
     }
     if (who === 'adult' && !state.adultCare) {
-      toast('Сначала включи защиту близких');
+      toast('Turn on protection for family first');
       return;
     }
     if (who === 'teen' && state.freezeShared) {
-      toast('Маме уже отправлено');
+      toast('Mom was already told');
       return;
     }
     if (who === 'adult' && state.freezeSharedAdult) {
-      toast('Сигнал уже сохранён');
+      toast('The signal is already saved');
       return;
     }
     if (who === 'teen') state.freezeShared = true;
@@ -227,12 +227,12 @@
     addEvent({
       who: who,
       level: 'stop',
-      title: who === 'adult' ? 'Глеб заморозил карту и сам сообщил о риске' : 'Карта заморожена. Маша сама сообщила о риске',
-      detail: 'Баланс, покупки и переписка скрыты.',
+      title: who === 'adult' ? 'Gleb froze the card and reported the risk himself' : 'Card frozen. Masha reported the risk herself',
+      detail: 'Balance, purchases, and chats stay hidden.',
       kind: 'freeze',
       ref: 'freeze-' + who
     });
-    toast(who === 'adult' ? 'Сигнал для мамы Глеба сохранён в «Близких»' : 'Маме ушла одна строка, без покупок');
+    toast(who === 'adult' ? 'A signal for Gleb’s mom is saved under Family' : 'Mom got one line, with no purchases');
     render();
   }
 
@@ -240,24 +240,24 @@
     const item = presetId ? (D.byId(presetId) || D.match(query)) : D.match(query);
     if (!item || item.level === 'ok') return;
     if (!canNotify()) {
-      toast(state.role === 'adult' ? 'Включи защиту близких — это отдельная подписка' : 'Включи семейный контур');
+      toast(state.role === 'adult' ? 'Family protection is a separate subscription' : 'Turn on the family circuit');
       return;
     }
     const who = actor();
     const ref = refOf(item, query);
     if (alreadySent(ref, who)) {
-      toast('Такой сигнал уже отправлен');
+      toast('That signal was already sent');
       return;
     }
     addEvent({
       who: who,
       level: item.level === 'stop' ? 'stop' : 'caution',
       title: item.parentSignal,
-      detail: 'Текст сообщения скрыт.',
+      detail: 'The message text stays hidden.',
       kind: 'check',
       ref: ref
     });
-    toast(who === 'adult' ? 'Сигнал для мамы Глеба сохранён в «Близких»' : 'Маме ушёл только уровень риска');
+    toast(who === 'adult' ? 'A signal for Gleb’s mom is saved under Family' : 'Mom only got the risk level');
     render();
   }
 
@@ -270,8 +270,8 @@
       addEvent({
         who: who,
         level: 'stop',
-        title: 'Остановлен перевод во время давления',
-        detail: 'Сумма и получатель скрыты. Деньги не ушли.',
+        title: 'A transfer was stopped during pressure',
+        detail: 'The amount and the recipient stay hidden. The money did not leave.',
         kind: 'pay',
         ref: ref
       });
@@ -311,25 +311,25 @@
     typeToken += 1;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     render();
-    toast('Демо сброшено');
+    toast('Demo reset');
   }
 
   function copyScript() {
     const text = D.parentScript;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        toast('Фраза скопирована');
+        toast('Line copied');
       }).catch(function () {
-        toast('Выдели фразу и скопируй её');
+        toast('Select the line and copy it');
       });
       return;
     }
-    toast('Выдели фразу и скопируй её');
+    toast('Select the line and copy it');
   }
 
   function demoBar() {
-    const roles = [['teen', 'Маша, 16'], ['adult', 'Глеб, 22'], ['parent', 'Анна, мама']];
-    return '<div class="demo-bar"><span class="tag">демо</span><label class="sr" for="role">Кто в приложении</label><select id="role" data-act="role-select">' +
+    const roles = [['teen', 'Masha, 16'], ['adult', 'Gleb, 22'], ['parent', 'Anna, mom']];
+    return '<div class="demo-bar"><span class="tag">demo</span><label class="sr" for="role">Who is using the app</label><select id="role" data-act="role-select">' +
       roles.map(function (item) {
         return '<option value="' + item[0] + '"' + (state.role === item[0] ? ' selected' : '') + '>' + item[1] + '</option>';
       }).join('') +
@@ -344,9 +344,9 @@
     const person = D.people[state.role] || D.people.teen;
     const frozen = isFrozen();
     return '<section class="bankcard' + (frozen ? ' is-frozen' : '') + '">' +
-      '<div class="bankcard-top"><span>' + esc(person.card) + '</span><span class="wordmark">Щит</span></div>' +
+      '<div class="bankcard-top"><span>' + esc(person.card) + '</span><span class="wordmark">Shield</span></div>' +
       '<div class="balance">' + esc(person.balance) + '</div>' +
-      '<div class="bankcard-foot">' + (frozen ? 'Операции заморожены' : 'Базовая защита включена · бесплатно') + '</div>' +
+      '<div class="bankcard-foot">' + (frozen ? 'Payments frozen' : 'Basic protection on · free') + '</div>' +
       '</section>';
   }
 
@@ -358,74 +358,74 @@
     const person = D.people[state.role];
     const frozen = isFrozen();
     const lead = state.role === 'adult'
-      ? 'Проверка и красная кнопка бесплатные: это слой банка. Подписка нужна только если хочешь предупреждать маму.'
-      : 'Можно проверить ссылку или звонок здесь. Не обязательно писать друзьям и не обязательно сразу рассказывать маме.';
+      ? 'The check and the red button are free. The bank pays for them. A subscription is only for warning your mom.'
+      : 'You can check a link or a call here. You do not have to ask friends, and you do not have to tell mom straight away.';
     return demoBar() + '<section class="view home">' +
-      '<p class="kicker">Щит рядом</p>' +
-      '<h1>' + (frozen ? 'Карта на паузе' : 'Привет, ' + esc(person.name)) + '</h1>' +
+      '<p class="kicker">Shield is here</p>' +
+      '<h1>' + (frozen ? 'Card on pause' : 'Hi, ' + esc(person.name)) + '</h1>' +
       '<p class="lead">' + lead + '</p>' +
       cardBlock() +
       '<button type="button" class="situation" data-act="open-pay">' +
-        '<span class="sit-kicker">Разобрать ситуацию</span>' +
-        '<span class="sit-title">Звонят и просят перевести деньги на «безопасный счёт»</span>' +
-        '<span class="sit-more">Открыть перевод и увидеть, где он остановится</span>' +
+        '<span class="sit-kicker">Walk through a case</span>' +
+        '<span class="sit-title">They are on the phone and want the money moved to a “safe account”</span>' +
+        '<span class="sit-more">Open the transfer and see where it stops</span>' +
       '</button>' +
       '<div class="row2">' +
-        '<button type="button" class="btn block" data-act="go" data-to="check">Проверить сообщение</button>' +
-        '<button type="button" class="btn block ghost" data-act="go" data-to="family">' + (state.role === 'adult' ? 'Близкие' : 'Что видит мама') + '</button>' +
+        '<button type="button" class="btn block" data-act="go" data-to="check">Check a message</button>' +
+        '<button type="button" class="btn block ghost" data-act="go" data-to="family">' + (state.role === 'adult' ? 'Family' : 'What mom sees') + '</button>' +
       '</div>' +
-      '<button type="button" class="panic-cta" data-act="freeze">Меня обманывают</button>' +
-      '<p class="fine-in">Кнопка сразу замораживает карту. Это не жалоба и не разговор с оператором.</p>' +
+      '<button type="button" class="panic-cta" data-act="freeze">I am being scammed</button>' +
+      '<p class="fine-in">The button freezes the card immediately. It is not a complaint and not a call with an operator.</p>' +
       '</section>';
   }
 
   function shareBox(item, query) {
     if (item.level === 'ok' || state.role === 'parent') {
       return state.role === 'parent'
-        ? '<div class="sharebox"><p>Это проверка для тебя. Маше ничего не отправляется: у неё своя кнопка и свой экран.</p></div>'
+        ? '<div class="sharebox"><p>This check is for you. Nothing is sent to Masha. She has her own button and her own screen.</p></div>'
         : '';
     }
     const who = actor();
     const sent = alreadySent(refOf(item, query), who);
     if (state.role === 'teen' && !state.familyOn) {
-      return '<div class="sharebox"><p>Семейный контур выключен. Мама не узнает об этой проверке.</p>' +
-        '<button type="button" class="btn small ghost" data-act="go" data-to="family">Настроить, что видит мама</button></div>';
+      return '<div class="sharebox"><p>The family circuit is off. Mom will not hear about this check.</p>' +
+        '<button type="button" class="btn small ghost" data-act="go" data-to="family">Choose what mom sees</button></div>';
     }
     if (state.role === 'adult' && !state.adultCare) {
-      return '<div class="sharebox"><p>Сигнал маме входит в защиту близких, ' + esc(D.price.care) + '. Базовая проверка для тебя и так бесплатная.</p>' +
-        '<button type="button" class="btn small ghost" data-act="go" data-to="plan">Посмотреть подписку</button></div>';
+      return '<div class="sharebox"><p>A signal to mom is part of family protection, ' + esc(D.price.care) + '. Your own check is already free.</p>' +
+        '<button type="button" class="btn small ghost" data-act="go" data-to="plan">See the subscription</button></div>';
     }
     if (sent) {
-      return '<div class="sharebox"><p>Сигнал уже ушёл одной строкой: «' + esc(item.parentSignal) + '». Текст сообщения не приложен.</p></div>';
+      return '<div class="sharebox"><p>One line already went out: “' + esc(item.parentSignal) + '”. The message text was not attached.</p></div>';
     }
-    const whoSees = state.role === 'adult' ? 'Мама Глеба увидит' : 'Мама увидит';
-    return '<div class="sharebox"><p>' + whoSees + ' только это: «' + esc(item.parentSignal) + '». Вставленный текст, баланс и покупки не уйдут.</p>' +
-      '<button type="button" class="btn small" data-act="notify" data-preset="' + esc(item.id && query ? '' : '') + '" data-query="' + esc(query) + '" data-preset-id="' + esc(item.presetUsed || '') + '">Отправить сигнал</button></div>';
+    const whoSees = state.role === 'adult' ? 'Gleb’s mom will see' : 'Mom will see';
+    return '<div class="sharebox"><p>' + whoSees + ' only this: “' + esc(item.parentSignal) + '”. The text you pasted, the balance, and purchases do not go with it.</p>' +
+      '<button type="button" class="btn small" data-act="notify" data-preset="' + esc(item.id && query ? '' : '') + '" data-query="' + esc(query) + '" data-preset-id="' + esc(item.presetUsed || '') + '">Send the signal</button></div>';
   }
 
   function verdictCard(msg) {
     const item = resolve(msg);
-    const label = item.level === 'stop' ? 'Похоже на обман' : (item.level === 'caution' ? 'Лучше остановиться' : 'Явной схемы нет');
+    const label = item.level === 'stop' ? 'Looks like fraud' : (item.level === 'caution' ? 'Better to stop' : 'No obvious scheme');
     const preset = msg.presetId || '';
     let actions = '';
     if (item.level !== 'ok' && !isFrozen()) {
-      actions += '<button type="button" class="btn danger" data-act="freeze">Заморозить карту</button>';
+      actions += '<button type="button" class="btn danger" data-act="freeze">Freeze the card</button>';
     }
-    actions += '<button type="button" class="btn ghost" data-act="lesson" data-lesson="' + esc(item.lessonId || item.id) + '">Урок на 30 секунд</button>';
+    actions += '<button type="button" class="btn ghost" data-act="lesson" data-lesson="' + esc(item.lessonId || item.id) + '">30-second lesson</button>';
     if (item.id === 'safe-account') {
-      actions += '<button type="button" class="btn ghost" data-act="open-pay">Показать на переводе</button>';
+      actions += '<button type="button" class="btn ghost" data-act="open-pay">Show it on a transfer</button>';
     }
     if (item.level !== 'ok') {
-      actions += '<button type="button" class="btn ghost" data-act="crisis">Тяжело думать — в чат</button>';
+      actions += '<button type="button" class="btn ghost" data-act="crisis">Hard to think — open chat</button>';
     }
-    const note = item.note ? '<p class="note">Адрес: ' + esc(item.note) + '</p>' : '';
+    const note = item.note ? '<p class="note">Address: ' + esc(item.note) + '</p>' : '';
     const notify = '<div class="notify" data-query="' + esc(msg.query || '') + '" data-preset="' + esc(preset) + '"></div>';
     return '<article class="verdict ' + esc(item.level) + '">' +
       '<span class="badge">' + label + '</span>' +
       '<h2>' + esc(item.title) + '</h2>' +
       note +
       list(item.why) +
-      '<p class="section-label">Что делать</p>' +
+      '<p class="section-label">What to do</p>' +
       list(item.steps) +
       '<div class="stack">' + actions + '</div>' +
       shareBox(Object.assign({}, item, { presetUsed: preset }), msg.query || '') +
@@ -445,7 +445,7 @@
       return '<button type="button" class="shot" data-act="ask" data-preset="' + item.id + '">' +
         '<span class="shot-top">' + esc(item.shot.app) + ' · ' + esc(item.shot.from) + '</span>' +
         item.shot.lines.map(function (line) { return '<span class="shot-line">' + esc(line) + '</span>'; }).join('') +
-        '<span class="shot-go">Проверить скриншот</span></button>';
+        '<span class="shot-go">Check this screenshot</span></button>';
     }).join('');
     const samples = D.tryLines.map(function (line) {
       return '<button type="button" class="chip" data-act="ask" data-query="' + esc(line) + '">' + esc(line) + '</button>';
@@ -460,19 +460,19 @@
     });
     if (state.typing) thread += '<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>';
     const empty = state.thread.length ? '' :
-      '<div class="intro"><p class="kicker">Проверка</p><h1>Пришли то, что смутило</h1>' +
-      '<p class="lead">Я не читаю чаты сам. Текст остаётся на этой странице и никуда не отправляется. Ответ выбирается по знакомым схемам.</p></div>';
+      '<div class="intro"><p class="kicker">Check</p><h1>Paste what felt off</h1>' +
+      '<p class="lead">Chats are not read in the background. The text stays on this page and is not sent anywhere. The answer is chosen from known schemes.</p></div>';
     const shotBlock = state.thread.length ? '' :
-      '<p class="section-label">Или пример скриншота</p><div class="shots">' + shots + '</div>';
+      '<p class="section-label">Or a sample screenshot</p><div class="shots">' + shots + '</div>';
     return demoBar() + '<section class="view check">' + empty +
       '<div class="thread">' + thread + '</div>' +
       shotBlock +
-      '<p class="section-label">Готовые ситуации</p><div class="chips">' + chips + '</div>' +
-      '<details class="hints"><summary>Что можно написать своими словами</summary><div class="chips">' + samples + '</div></details>' +
+      '<p class="section-label">Ready situations</p><div class="chips">' + chips + '</div>' +
+      '<details class="hints"><summary>What you can type in your own words</summary><div class="chips">' + samples + '</div></details>' +
       '<form class="composer" data-act="ask-form" autocomplete="off">' +
-        '<label class="sr" for="q">Текст сообщения, ссылка или номер</label>' +
-        '<textarea id="q" rows="2" maxlength="600" placeholder="Вставь сообщение, ссылку или номер"' + (state.typing ? ' disabled' : '') + '></textarea>' +
-        '<button class="send" type="submit" aria-label="Проверить"' + (state.typing ? ' disabled' : '') + '>→</button>' +
+        '<label class="sr" for="q">Message text, link, or number</label>' +
+        '<textarea id="q" rows="2" maxlength="600" placeholder="Paste a message, a link, or a number"' + (state.typing ? ' disabled' : '') + '></textarea>' +
+        '<button class="send" type="submit" aria-label="Check"' + (state.typing ? ' disabled' : '') + '>→</button>' +
       '</form></section>';
   }
 
@@ -484,41 +484,41 @@
       const shared = alreadySent('pay-' + who, who);
       let notice;
       if (state.role === 'adult' && !state.adultCare) {
-        notice = 'Защита близких выключена: маме Глеба сигнал не ушёл. Перевод всё равно остановлен.';
+        notice = 'Family protection is off: Gleb’s mom was not told. The transfer is still stopped.';
       } else if (state.role === 'teen' && !state.familyOn) {
-        notice = 'Семейный контур выключен: маме ничего не ушло. Перевод всё равно остановлен.';
+        notice = 'The family circuit is off: mom was not told. The transfer is still stopped.';
       } else if (shared) {
-        notice = 'Близким ушла одна строка без суммы и без имени получателя.';
+        notice = 'Family got one line, with no amount and no recipient name.';
       } else {
-        notice = 'Сигнал близким не отправлялся.';
+        notice = 'No signal was sent to family.';
       }
       if (state.payStep === 3) {
-        return demoBar() + '<section class="view"><button type="button" class="back" data-act="pay-reset">Назад к переводу</button>' +
-          '<p class="kicker">Если нажать всё равно</p><h1>В жизни деньги бы уже ушли</h1>' +
-          '<p class="lead">В прототипе перевод наружу не отправляется. В банке на подтверждении после такого предупреждения вернуть деньги обычно трудно.</p>' +
-          '<div class="stack"><button type="button" class="btn danger" data-act="freeze">Заморозить карту</button>' +
-          '<button type="button" class="btn" data-act="pay-cancel">Не переводить</button></div></section>';
+        return demoBar() + '<section class="view"><button type="button" class="back" data-act="pay-reset">Back to the transfer</button>' +
+          '<p class="kicker">If you insist</p><h1>In real life the money would already be gone</h1>' +
+          '<p class="lead">This prototype does not send the transfer out. In a bank, confirming after a warning like this usually makes the money hard to get back.</p>' +
+          '<div class="stack"><button type="button" class="btn danger" data-act="freeze">Freeze the card</button>' +
+          '<button type="button" class="btn" data-act="pay-cancel">Do not send</button></div></section>';
       }
-      return demoBar() + '<section class="view"><p class="kicker">Щит остановил перевод</p><h1>Стоп. Это похоже на обман</h1>' +
-        '<p class="lead">«Безопасный счёт» — частая схема. Деньги всё ещё на карте: ' + esc(person.balance) + '. ' +
-        (state.onCall ? 'Пока идёт разговор, лучше не принимать решение о переводе.' : 'Даже без звонка такое назначение уже повод остановиться.') + '</p>' +
+      return demoBar() + '<section class="view"><p class="kicker">Shield stopped the transfer</p><h1>Stop. This looks like a scam</h1>' +
+        '<p class="lead">A “safe account” is a common phone scheme. The money is still on the card: ' + esc(person.balance) + '. ' +
+        (state.onCall ? 'While the call is going, this is a bad moment to decide on a transfer.' : 'Even without a call, that payment purpose is already a reason to stop.') + '</p>' +
         '<div class="callout">' + esc(notice) + '</div>' +
-        '<div class="stack"><button type="button" class="btn" data-act="pay-cancel">Не переводить</button>' +
-        '<button type="button" class="btn danger" data-act="freeze">Заморозить карту</button>' +
-        '<button type="button" class="btn ghost" data-act="pay-insist">Я всё равно хочу перевести</button></div></section>';
+        '<div class="stack"><button type="button" class="btn" data-act="pay-cancel">Do not send</button>' +
+        '<button type="button" class="btn danger" data-act="freeze">Freeze the card</button>' +
+        '<button type="button" class="btn ghost" data-act="pay-insist">I still want to send it</button></div></section>';
     }
-    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">На главную</button>' +
-      '<p class="kicker">Перевод</p><h1>18 400 ₽</h1>' +
-      '<div class="call-banner">Неизвестный номер на линии. Звонок учебный.</div>' +
+    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">Home</button>' +
+      '<p class="kicker">Transfer</p><h1>18,400 RUB</h1>' +
+      '<div class="call-banner">Unknown number on the line. The call is part of the demo.</div>' +
       '<dl class="pay">' +
-        '<div><dt>Откуда</dt><dd>' + esc(person.card) + ' · ' + esc(person.balance) + '</dd></div>' +
-        '<div><dt>Кому</dt><dd>Иван П. · вымышленный получатель</dd></div>' +
-        '<div><dt>Назначение</dt><dd>Безопасный счёт</dd></div>' +
+        '<div><dt>From</dt><dd>' + esc(person.card) + ' · ' + esc(person.balance) + '</dd></div>' +
+        '<div><dt>To</dt><dd>Ivan P. · fictional recipient</dd></div>' +
+        '<div><dt>Purpose</dt><dd>Safe account</dd></div>' +
       '</dl>' +
-      '<label class="switchline"><input type="checkbox" id="oncall" checked><span>Я сейчас говорю с этим человеком</span></label>' +
+      '<label class="switchline"><input type="checkbox" id="oncall" checked><span>I am talking to this person right now</span></label>' +
       (frozen
-        ? '<p class="callout">Карта заморожена, кнопка перевода закрыта.</p><button type="button" class="btn" data-act="go" data-to="panic">К заморозке</button>'
-        : '<p class="fine-in">Если семейный контур включён, при остановке уйдёт только факт риска. Сумму мама не увидит.</p><button type="button" class="btn danger block" data-act="pay-submit">Перевести</button>') +
+        ? '<p class="callout">The card is frozen, so the transfer button is closed.</p><button type="button" class="btn" data-act="go" data-to="panic">Go to the freeze</button>'
+        : '<p class="fine-in">If the family circuit is on, stopping this sends only the fact of the risk. Mom does not see the amount.</p><button type="button" class="btn danger block" data-act="pay-submit">Send</button>') +
       '</section>';
   }
 
@@ -530,35 +530,35 @@
     let share = '';
     if (frozen && allowShare && !shared) {
       share = '<div class="sharebox"><p>' + (who === 'adult'
-        ? 'Можно предупредить маму Глеба одной строкой. Твои покупки она не увидит.'
-        : 'Можно предупредить маму одной строкой: карта заморожена, был риск. Покупки и переписку она не увидит. Забрать карту из-за этого нельзя.') + '</p>' +
-        '<button type="button" class="btn small" data-act="share-freeze">Сообщить</button></div>';
+        ? 'You can warn Gleb’s mom with one line. She will not see your purchases.'
+        : 'You can warn mom with one line: the card is frozen, there was a risk. She will not see purchases or chats. The card cannot be taken away because of this.') + '</p>' +
+        '<button type="button" class="btn small" data-act="share-freeze">Tell her</button></div>';
     } else if (frozen && shared) {
-      share = '<div class="sharebox"><p>Сигнал уже ушёл. Повторно мы его не шлём.</p></div>';
+      share = '<div class="sharebox"><p>The signal already went out. We do not send it again.</p></div>';
     } else if (frozen && !allowShare) {
       share = '<div class="sharebox"><p>' + (who === 'adult'
-        ? 'Защита близких выключена, поэтому маме сигнал не уйдёт.'
-        : 'Семейный контур выключен, поэтому маме сигнал не уйдёт.') + '</p></div>';
+        ? 'Family protection is off, so mom will not get a signal.'
+        : 'The family circuit is off, so mom will not get a signal.') + '</p></div>';
     }
     const choices = D.branches.map(function (branch) {
       return '<button type="button" class="choice" data-act="branch" data-branch="' + branch.id + '"><b>' + esc(branch.title) + '</b></button>';
     }).join('');
     let unfreeze = '';
     if (state.armUnfreeze) {
-      unfreeze = '<div class="callout"><p>Снимай заморозку, только если разговор закончен и ты не диктовал код.</p>' +
-        '<div class="row2"><button type="button" class="btn danger" data-act="unfreeze">Снять</button>' +
-        '<button type="button" class="btn ghost" data-act="arm-off">Оставить</button></div></div>';
+      unfreeze = '<div class="callout"><p>Lift the freeze only if the conversation is over and you did not read out a code.</p>' +
+        '<div class="row2"><button type="button" class="btn danger" data-act="unfreeze">Lift it</button>' +
+        '<button type="button" class="btn ghost" data-act="arm-off">Keep it</button></div></div>';
     }
-    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">На главную</button>' +
-      '<div class="freeze-hero"><p class="kicker">Красная кнопка</p><h1>' + (frozen ? 'Карта заморожена' : 'Операции не остановлены') + '</h1>' +
+    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">Home</button>' +
+      '<div class="freeze-hero"><p class="kicker">Red button</p><h1>' + (frozen ? 'Card frozen' : 'Payments are not stopped') + '</h1>' +
       '<p class="lead">' + (frozen
-        ? 'Новые переводы и оплаты не проходят. Баланс на месте. Это пауза, не наказание.'
-        : 'Нажми кнопку ещё раз, если нужно остановить карту.') + '</p></div>' +
-      (frozen ? '' : '<button type="button" class="panic-cta" data-act="freeze">Заморозить карту</button>') +
+        ? 'New transfers and payments will not go through. The balance stays. This is a pause, not a punishment.'
+        : 'Press the button again if the card still needs to be stopped.') + '</p></div>' +
+      (frozen ? '' : '<button type="button" class="panic-cta" data-act="freeze">Freeze the card</button>') +
       share + unfreeze +
-      '<h2>Что уже случилось?</h2><div class="choices">' + choices + '</div>' +
-      '<div class="stack"><button type="button" class="btn" data-act="crisis">Тяжело собраться — открыть чат</button>' +
-      (frozen ? '<button type="button" class="btn ghost" data-act="arm-on">Снять заморозку</button>' : '') +
+      '<h2>What has already happened?</h2><div class="choices">' + choices + '</div>' +
+      '<div class="stack"><button type="button" class="btn" data-act="crisis">Hard to think — open the chat</button>' +
+      (frozen ? '<button type="button" class="btn ghost" data-act="arm-on">Lift the freeze</button>' : '') +
       '</div></section>';
   }
 
@@ -573,14 +573,14 @@
     branch.steps.forEach(function (_, index) {
       if (state.checks[branch.id + ':' + index]) done += 1;
     });
-    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="panic">К кнопке</button>' +
-      '<p class="kicker">Дальше по порядку</p><h1>' + esc(branch.title) + '</h1>' +
-      '<p class="lead">Отмечать необязательно. Список нужен, чтобы не решать всё в голове.</p>' +
-      '<div class="tickhead"><span id="tickcount">' + done + ' из ' + branch.steps.length + '</span><div class="ticktrack"><i id="tickbar" style="width:' + (branch.steps.length ? (100 * done / branch.steps.length) : 0) + '%"></i></div></div>' +
+    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="panic">Back to the button</button>' +
+      '<p class="kicker">One step at a time</p><h1>' + esc(branch.title) + '</h1>' +
+      '<p class="lead">Checking the boxes is optional. The list is there so you do not have to hold the plan in your head.</p>' +
+      '<div class="tickhead"><span id="tickcount">' + done + ' of ' + branch.steps.length + '</span><div class="ticktrack"><i id="tickbar" style="width:' + (branch.steps.length ? (100 * done / branch.steps.length) : 0) + '%"></i></div></div>' +
       steps +
-      '<div class="stack"><button type="button" class="btn" data-act="lesson" data-lesson="' + esc(branch.lesson) + '">Урок на 30 секунд</button>' +
-      '<button type="button" class="btn ghost" data-act="crisis">Открыть кризис-чат</button>' +
-      '<button type="button" class="btn ghost" data-act="settle">Опасность прошла</button></div></section>';
+      '<div class="stack"><button type="button" class="btn" data-act="lesson" data-lesson="' + esc(branch.lesson) + '">30-second lesson</button>' +
+      '<button type="button" class="btn ghost" data-act="crisis">Open the crisis chat</button>' +
+      '<button type="button" class="btn ghost" data-act="settle">The danger has passed</button></div></section>';
   }
 
   function viewCrisis() {
@@ -593,22 +593,22 @@
       }).join('') : '';
       return '<article class="verdict caution"><p>' + esc(node.text) + '</p>' + (replies ? '<div class="choices">' + replies + '</div>' : '') + '</article>';
     }).join('');
-    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="panic">К шагам</button>' +
-      '<p class="kicker">Кризис-чат</p><h1>Без нотаций</h1>' +
-      '<p class="lead">Ответы заранее написаны под частые развилки. Это не живой оператор и не отправка текста в банк.</p>' +
+    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="panic">Back to the steps</button>' +
+      '<p class="kicker">Crisis chat</p><h1>No lecture</h1>' +
+      '<p class="lead">The replies are written in advance for common forks. This is not a live operator, and the text is not sent to the bank.</p>' +
       blocks +
-      '<button type="button" class="btn ghost" data-act="crisis-reset">Начать разговор заново</button></section>';
+      '<button type="button" class="btn ghost" data-act="crisis-reset">Start the conversation again</button></section>';
   }
 
   function viewLesson() {
     const lesson = D.lessonOf(state.lessonId);
-    return demoBar() + '<section class="view"><button type="button" class="back" data-act="lesson-back">Назад</button>' +
-      '<p class="kicker">30 секунд, не курс</p><h1>' + esc(lesson.title) + '</h1>' +
+    return demoBar() + '<section class="view"><button type="button" class="back" data-act="lesson-back">Back</button>' +
+      '<p class="kicker">30 seconds, not a course</p><h1>' + esc(lesson.title) + '</h1>' +
       '<div class="timer" aria-hidden="true"><span></span></div>' +
       '<p class="lead">' + esc(lesson.lead) + '</p>' +
       list(lesson.points) +
-      '<p class="fine-in">Этого достаточно. Отдельную вкладку с уроками люди из интервью не открывали бы.</p>' +
-      '<button type="button" class="btn" data-act="lesson-back">Понятно</button></section>';
+      '<p class="fine-in">That is enough. People in the interviews would not have opened a separate lessons tab.</p>' +
+      '<button type="button" class="btn" data-act="lesson-back">Got it</button></section>';
   }
 
   function meter(level) {
@@ -618,13 +618,13 @@
     return '<div class="meter ' + level + '"><svg viewBox="0 0 120 120" aria-hidden="true">' +
       '<circle cx="60" cy="60" r="46" class="track"></circle>' +
       '<circle cx="60" cy="60" r="46" class="value" stroke-dasharray="' + dash + ' ' + c + '"></circle>' +
-      '</svg><div class="meter-label">' + esc(({ calm: 'тихо', watch: 'есть вопрос', high: 'риск', frozen: 'пауза' })[level]) + '</div></div>';
+      '</svg><div class="meter-label">' + esc(({ calm: 'calm', watch: 'unsure', high: 'risk', frozen: 'paused' })[level]) + '</div></div>';
   }
 
   function eventList(who, emptyExample) {
     const items = state.events.filter(function (item) { return item.who === who; });
     if (!items.length) {
-      return '<article class="event example"><p class="when">пример, не событие</p><h2>' + esc(emptyExample.title) + '</h2><p>' + esc(emptyExample.detail) + '</p></article>';
+      return '<article class="event example"><p class="when">example, not an event</p><h2>' + esc(emptyExample.title) + '</h2><p>' + esc(emptyExample.detail) + '</p></article>';
     }
     return items.map(function (item) {
       return '<article class="event"><p class="when">' + esc(when(item.ts)) + '</p><h2>' + esc(item.title) + '</h2><p>' + esc(item.detail) + '</p></article>';
@@ -634,52 +634,52 @@
   function viewParentDash() {
     const level = dial();
     const copy = {
-      calm: ['Спокойно', 'Открытого сигнала нет. Покупки Маши здесь не появятся — так и задумано.'],
-      watch: ['Есть сомнение', 'Маша проверяла что-то подозрительное. Текст, который она вставила, скрыт.'],
-      high: ['Высокий риск', 'Была опасная ситуация. В прототипе деньги не списываются.'],
-      frozen: ['Карта заморожена', 'Маша остановила операции. Это защита. Карту из-за сигнала забрать нельзя: такой кнопки здесь нет.']
+      calm: ['Calm', 'There is no open signal. Masha’s purchases will not appear here. That is on purpose.'],
+      watch: ['A doubt', 'Masha checked something suspicious. The text she pasted stays hidden.'],
+      high: ['High risk', 'There was a dangerous situation. This prototype does not move money.'],
+      frozen: ['Card frozen', 'Masha stopped payments. This is protection. There is no button here to take the card because of a signal.']
     }[level];
-    const gate = state.familyOn ? '' : '<div class="callout">Маша выключила новые сигналы. Старые строки ниже, если они были, остаются. Операции всё равно скрыты.</div>';
-    return demoBar() + '<section class="view"><p class="kicker">Семейный контур</p><h1>' + esc(copy[0]) + '</h1>' +
+    const gate = state.familyOn ? '' : '<div class="callout">Masha turned new signals off. Older lines below stay if they were already there. Purchases stay hidden either way.</div>';
+    return demoBar() + '<section class="view"><p class="kicker">Family circuit</p><h1>' + esc(copy[0]) + '</h1>' +
       '<p class="lead">' + esc(copy[1]) + '</p>' + meter(level) + gate +
-      '<div class="hidden-box"><p class="section-label">Специально не показано</p><p>Баланс, лента покупок, кому Маша пишет, текст проверки.</p></div>' +
-      '<p class="section-label">Сигналы</p>' +
-      eventList('teen', { title: 'Остановлен рискованный перевод', detail: 'Так будет выглядеть строка, если Маша остановит опасный перевод. Суммы и магазина здесь не будет.' }) +
-      '<div class="stack"><button type="button" class="btn" data-act="go" data-to="guide">Что ей сказать</button>' +
-      '<button type="button" class="btn ghost" data-act="go" data-to="check">Проверить своё сообщение</button>' +
-      '<button type="button" class="btn ghost" data-act="go" data-to="plan">Подписка ' + esc(D.price.family) + '</button></div></section>';
+      '<div class="hidden-box"><p class="section-label">Hidden on purpose</p><p>Balance, purchase feed, who Masha writes to, and the text of the check.</p></div>' +
+      '<p class="section-label">Signals</p>' +
+      eventList('teen', { title: 'A risky transfer was stopped', detail: 'The line will look like this if Masha stops a dangerous transfer. The amount and the shop will not be here.' }) +
+      '<div class="stack"><button type="button" class="btn" data-act="go" data-to="guide">What to say to her</button>' +
+      '<button type="button" class="btn ghost" data-act="go" data-to="check">Check your own message</button>' +
+      '<button type="button" class="btn ghost" data-act="go" data-to="plan">Subscription ' + esc(D.price.family) + '</button></div></section>';
   }
 
   function viewGuide() {
-    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">К обзору</button>' +
-      '<p class="kicker">Без допроса</p><h1>Что сказать Маше</h1>' +
-      '<p class="lead">В интервью подростки молчали, потому что боялись лишиться карты. Фраза ниже этого не делает.</p>' +
+    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Back to the overview</button>' +
+      '<p class="kicker">No interrogation</p><h1>What to say to Masha</h1>' +
+      '<p class="lead">In the interviews, teenagers stayed quiet because they were afraid of losing the card. The line below does not do that.</p>' +
       '<blockquote class="scriptbox">' + esc(D.parentScript) + '</blockquote>' +
-      '<button type="button" class="btn" data-act="copy">Скопировать фразу</button></section>';
+      '<button type="button" class="btn" data-act="copy">Copy the line</button></section>';
   }
 
   function viewTeenPrivacy() {
-    return demoBar() + '<section class="view"><p class="kicker">Семейный контур</p><h1>Мама видит риск, не покупки</h1>' +
-      '<p class="lead">После 14 лет родители теряют ленту операций. Щит не возвращает им эту ленту.</p>' +
-      '<div class="split"><div><h2>Видно</h2>' + list(['уровень риска', 'что карта заморожена, если ты сам сообщил', 'факт остановленного перевода без суммы']) + '</div>' +
-      '<div><h2>Не видно</h2>' + list(['баланс', 'покупки и получатели', 'переписки', 'текст, который ты проверяешь']) + '</div></div>' +
+    return demoBar() + '<section class="view"><p class="kicker">Family circuit</p><h1>Mom sees the risk, not the purchases</h1>' +
+      '<p class="lead">After 14, parents lose the transaction feed. Shield does not give that feed back.</p>' +
+      '<div class="split"><div><h2>Visible</h2>' + list(['the risk level', 'that the card is frozen, if you chose to say so', 'that a transfer was stopped, without the amount']) + '</div>' +
+      '<div><h2>Not visible</h2>' + list(['the balance', 'purchases and recipients', 'chats', 'the text you check']) + '</div></div>' +
       '<button type="button" class="btn' + (state.familyOn ? '' : ' ghost') + '" data-act="toggle-family">' +
-        (state.familyOn ? 'Сигналы маме включены' : 'Сигналы маме выключены') + '</button>' +
-      '<p class="fine-in">Базовая проверка и красная кнопка работают и без этого. Их оплачивает банк. Семейный контур — ' + esc(D.price.family) + ', платит родитель. В прототипе деньги не списываются.</p>' +
-      '<button type="button" class="btn ghost" data-act="go" data-to="plan">Кто за что платит</button></section>';
+        (state.familyOn ? 'Signals to mom are on' : 'Signals to mom are off') + '</button>' +
+      '<p class="fine-in">The basic check and the red button work without this. The bank pays for them. The family circuit is ' + esc(D.price.family) + ', paid by a parent. This prototype does not charge anyone.</p>' +
+      '<button type="button" class="btn ghost" data-act="go" data-to="plan">Who pays for what</button></section>';
   }
 
   function viewAdultCare() {
     const items = eventList('adult', {
-      title: 'Звонок маме с просьбой кода',
-      detail: 'Если включить защиту близких, здесь появится сигнал без её покупок и без текста звонка.'
+      title: 'A call to mom asking for a code',
+      detail: 'If family protection is on, a signal appears here without her purchases and without the text of the call.'
     });
-    return demoBar() + '<section class="view"><p class="kicker">Близкие</p><h1>Тебе — бесплатно. Маме — по желанию</h1>' +
-      '<p class="lead">Свою проверку и заморозку ты не покупаешь: в интервью это называли работой банка. Платить готовы были за маму или бабушку.</p>' +
+    return demoBar() + '<section class="view"><p class="kicker">Family</p><h1>Free for you. Optional for mom.</h1>' +
+      '<p class="lead">You do not pay for your own check and freeze. In the interviews people called that the bank’s job. They were willing to pay to cover a mom or a grandparent.</p>' +
       '<button type="button" class="btn' + (state.adultCare ? '' : ' ghost') + '" data-act="toggle-care">' +
-        (state.adultCare ? 'Защита мамы в демо включена' : 'Включить защиту мамы в демо') + '</button>' +
-      '<p class="fine-in">' + esc(D.price.care) + '. В прототипе оплата не проходит. Мама Глеба не видит его покупки, и Глеб не видит её покупки.</p>' +
-      '<p class="section-label">Сигналы, которые увидела бы мама</p>' + items +
+        (state.adultCare ? 'Mom’s protection is on in the demo' : 'Turn on mom’s protection in the demo') + '</button>' +
+      '<p class="fine-in">' + esc(D.price.care) + '. Payment does not go through in the prototype. Gleb’s mom does not see his purchases, and Gleb does not see hers.</p>' +
+      '<p class="section-label">Signals mom would have seen</p>' + items +
       '</section>';
   }
 
@@ -691,42 +691,42 @@
 
   function viewPlan() {
     if (state.role === 'parent') {
-      return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">К обзору</button>' +
+      return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Back to the overview</button>' +
         '<p class="kicker">Shield+</p><h1>' + esc(D.price.family) + '</h1>' +
-        '<p class="lead">Столько родители в интервью называли нормальной ценой, чтобы знать о риске и не становиться надзирателем.</p>' +
-        '<h2>Входит</h2>' + list(['сигнал, что у ребёнка был риск', 'факт заморозки, если ребёнок сам сообщил', 'подсказка, как поговорить без наказания']) +
-        '<h2>Не входит</h2>' + list(['лента покупок', 'баланс ребёнка', 'тексты чатов', 'право закрыть карту в наказание']) +
-        '<div class="callout">В прототипе подписка не списывается. Для демо контур уже можно смотреть.</div></section>';
+        '<p class="lead">Parents in the interviews called this a fair price for knowing the risk without becoming a warden.</p>' +
+        '<h2>Included</h2>' + list(['a signal that the child had a risk', 'that the card was frozen, if the child chose to say so', 'a line for talking without a punishment']) +
+        '<h2>Not included</h2>' + list(['the purchase feed', 'the child’s balance', 'chat texts', 'the right to close the card as a punishment']) +
+        '<div class="callout">The prototype does not charge for the subscription. In the demo you can already look at the circuit.</div></section>';
     }
     if (state.role === 'adult') {
-      return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">К близким</button>' +
-        '<p class="kicker">Два слоя</p><h1>0 ₽ за себя</h1>' +
-        '<p class="lead">Проверка сообщения и красная кнопка входят в банк. Отдельно — защита старших, ' + esc(D.price.care) + '.</p>' +
-        '<button type="button" class="btn" data-act="toggle-care">' + (state.adultCare ? 'Выключить демо-защиту мамы' : 'Включить демо-защиту мамы') + '</button></section>';
+      return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Back to family</button>' +
+        '<p class="kicker">Two layers</p><h1>0 RUB for yourself</h1>' +
+        '<p class="lead">The message check and the red button come with the bank. Protecting older relatives is separate, ' + esc(D.price.care) + '.</p>' +
+        '<button type="button" class="btn" data-act="toggle-care">' + (state.adultCare ? 'Turn mom’s demo protection off' : 'Turn mom’s demo protection on') + '</button></section>';
     }
-    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Назад</button>' +
-      '<p class="kicker">Деньги</p><h1>С тебя за защиту не берут</h1>' +
-      '<p class="lead">Базовый слой оплачивает банк: ему дешевле остановить перевод, чем разбирать его потом. Семейный контур за ' + esc(D.price.family) + ' может подключить родитель.</p>' +
-      '<button type="button" class="btn" data-act="open-parent">Открыть глазами мамы</button></section>';
+    return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Back</button>' +
+      '<p class="kicker">Money</p><h1>You are not charged for protection</h1>' +
+      '<p class="lead">The bank pays for the basic layer: stopping a transfer is cheaper than sorting it out later. A parent can add the family circuit for ' + esc(D.price.family) + '.</p>' +
+      '<button type="button" class="btn" data-act="open-parent">Open mom’s view</button></section>';
   }
 
   function viewMore() {
-    return demoBar() + '<section class="view"><p class="kicker">О прототипе</p><h1>Shield+</h1>' +
-      '<p class="lead">Учебный прототип защиты внутри банковского приложения для клиентов 14–25 лет. Это не банк и не боевой антифрод.</p>' +
-      '<h2>Что можно нажать</h2>' + list([
-        'Проверка: вставить текст, ссылку или выбрать скриншот.',
-        'Красная кнопка: карта замирает, дальше короткие шаги и чат.',
-        'Экран мамы: риск есть, покупок нет.'
+    return demoBar() + '<section class="view"><p class="kicker">About the prototype</p><h1>Shield+</h1>' +
+      '<p class="lead">A course prototype of in-bank protection for customers aged 14–25. This is not a bank and not a live anti-fraud system.</p>' +
+      '<h2>What you can press</h2>' + list([
+        'Check: paste text, a link, or pick a screenshot.',
+        'Red button: the card freezes, then short steps and a chat.',
+        'Mom’s screen: the risk is there, the purchases are not.'
       ]) +
-      '<h2>Чего здесь нет специально</h2>' + list([
-        'Щит не читает переписки в фоне.',
-        'Текст проверки не уходит на сервер.',
-        'Ответы заранее собраны по схемам из интервью, это не живая модель.',
-        'Деньги никуда не переводятся.'
+      '<h2>Left out on purpose</h2>' + list([
+        'Shield does not read chats in the background.',
+        'The text of a check is not sent to a server.',
+        'Answers are written in advance from interview schemes, not a live model.',
+        'No money is transferred.'
       ]) +
-      '<h2>Команда</h2><p>Дарья Михайлова, Екатерина Свириденко, Софья Миненко, Виктория Нарыжная, Екатерина Прокофьева, Дарья Шилова.</p>' +
-      '<p class="fine-in">Курс Product Management. Ранние клиенты в работе — семьи с подростками 14–17. 18–25 идут следом и платят не за базовую защиту, а за близких.</p>' +
-      '<button type="button" class="btn ghost" data-act="reset">Сбросить демо</button></section>';
+      '<h2>Team</h2><p>Daria Mikhailova, Ekaterina Sviridenko, Sofya Minenko, Victoria Naryzhnaya, Ekaterina Prokofeva, Daria Shilova.</p>' +
+      '<p class="fine-in">Product Management course. Early customers in the work are families with teenagers 14–17. Ages 18–25 come later and pay to cover relatives, not for basic protection.</p>' +
+      '<button type="button" class="btn ghost" data-act="reset">Reset the demo</button></section>';
   }
 
   function viewFor(screen) {
@@ -747,18 +747,18 @@
   function navItems() {
     if (state.role === 'parent') {
       return [
-        ['family', 'Обзор', 'home'],
-        ['guide', 'Поддержать', 'chat'],
-        ['plan', 'Подписка', 'card'],
-        ['more', 'Ещё', 'more']
+        ['family', 'Overview', 'home'],
+        ['guide', 'Support', 'chat'],
+        ['plan', 'Subscription', 'card'],
+        ['more', 'More', 'more']
       ];
     }
     return [
-      ['home', 'Главная', 'home'],
-      ['check', 'Проверка', 'search'],
-      ['panic', 'Стоп', 'stop'],
-      ['family', state.role === 'adult' ? 'Близкие' : 'Семья', 'people'],
-      ['more', 'Ещё', 'more']
+      ['home', 'Home', 'home'],
+      ['check', 'Check', 'search'],
+      ['panic', 'Stop', 'stop'],
+      ['family', 'Family', 'people'],
+      ['more', 'More', 'more']
     ];
   }
 
@@ -795,7 +795,7 @@
     if (!dot) return;
     const frozen = state.role === 'adult' ? state.frozenAdult : state.frozenTeen;
     dot.className = frozen ? 'dot on' : 'dot';
-    dot.title = frozen ? 'Карта заморожена' : 'Карта работает';
+    dot.title = frozen ? 'Card frozen' : 'Card is active';
   }
 
   function paintTicks() {
@@ -808,7 +808,7 @@
     });
     const label = document.getElementById('tickcount');
     const bar = document.getElementById('tickbar');
-    if (label) label.textContent = done + ' из ' + branch.steps.length;
+    if (label) label.textContent = done + ' of ' + branch.steps.length;
     if (bar) bar.style.width = (branch.steps.length ? (100 * done / branch.steps.length) : 0) + '%';
   }
 
@@ -884,10 +884,10 @@
     else if (act === 'settle') {
       state.settled = true;
       render();
-      toast('Уровень риска для мамы погашен');
+      toast('The risk level for mom was cleared');
     } else if (act === 'pay-submit') {
       if (isFrozen()) {
-        toast('Карта заморожена — перевод не уйдёт');
+        toast('The card is frozen — the transfer will not go out');
         return;
       }
       const box = document.getElementById('oncall');
@@ -895,7 +895,7 @@
       stopPayment();
     } else if (act === 'pay-cancel') {
       state.payStep = 1;
-      toast('Перевод не ушёл');
+      toast('The transfer did not go out');
       go('home');
     } else if (act === 'pay-insist') {
       state.payStep = 3;
@@ -906,11 +906,11 @@
     } else if (act === 'toggle-family') {
       state.familyOn = !state.familyOn;
       render();
-      toast(state.familyOn ? 'Сигналы маме включены' : 'Новые сигналы маме выключены');
+      toast(state.familyOn ? 'Signals to mom are on' : 'New signals to mom are off');
     } else if (act === 'toggle-care') {
       state.adultCare = !state.adultCare;
       render();
-      toast(state.adultCare ? 'Защита мамы включена в демо' : 'Защита мамы выключена');
+      toast(state.adultCare ? 'Mom’s protection is on in the demo' : 'Mom’s protection is off');
     } else if (act === 'copy') copyScript();
     else if (act === 'reset') resetDemo();
   }
@@ -955,12 +955,12 @@
   function tick() {
     const clock = document.getElementById('clock');
     if (!clock) return;
-    clock.textContent = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+    clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(new Date());
   }
 
   function init() {
     if (!D || !app || !nav) {
-      if (app) app.textContent = 'Не удалось открыть прототип.';
+      if (app) app.textContent = 'The prototype could not be opened.';
       return;
     }
     state = load();

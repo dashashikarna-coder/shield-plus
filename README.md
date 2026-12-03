@@ -1,15 +1,15 @@
 # Shield+
 
-Учебный прототип защиты молодых клиентов банка от мошенников в момент угрозы.
+A course prototype of in-bank fraud protection for customers aged 14–25, shown at the moment of the threat.
 
-Открыть: https://dashashikarna-coder.github.io/shield-plus/
+Open: https://dashashikarna-coder.github.io/shield-plus/
 
-Три сценария внутри банковского приложения:
+Three flows inside the banking app:
 
-- проверка ссылки, текста или примера скриншота
-- красная кнопка «Меня обманывают»: заморозка и шаги
-- семейный контур: родитель видит риск и не видит покупки
+- check a link, some text, or a sample screenshot
+- the red “I’m being scammed” button: freeze the card, then short steps
+- the family circuit: a parent sees the risk and does not see purchases
 
-Ответы заранее собраны по схемам из интервью. Текст никуда не отправляется. Это не настоящий банк.
+The answers are written in advance from the interview schemes. Text is not sent anywhere. This is not a real bank.
 
-Команда: Дарья Михайлова, Екатерина Свириденко, Софья Миненко, Виктория Нарыжная, Екатерина Прокофьева, Дарья Шилова.
+Team: Daria Mikhailova, Ekaterina Sviridenko, Sofya Minenko, Victoria Naryzhnaya, Ekaterina Prokofeva, Daria Shilova.
