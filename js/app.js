@@ -328,12 +328,18 @@
   }
 
   function demoBar() {
-    const roles = [['teen', 'Masha, 16'], ['adult', 'Gleb, 22'], ['parent', 'Anna, mom']];
-    return '<div class="demo-bar"><span class="tag">demo</span><label class="sr" for="role">Who is using the app</label><select id="role" data-act="role-select">' +
+    return '';
+  }
+
+  function paintAccount() {
+    const slot = document.getElementById('account');
+    if (!slot) return;
+    const roles = [['teen', 'Masha'], ['adult', 'Gleb'], ['parent', 'Anna']];
+    slot.innerHTML = '<label class="sr" for="role">Account</label><select id="role" data-act="role-select">' +
       roles.map(function (item) {
         return '<option value="' + item[0] + '"' + (state.role === item[0] ? ' selected' : '') + '>' + item[1] + '</option>';
       }).join('') +
-      '</select></div>';
+      '</select>';
   }
 
   function svg(body) {
@@ -344,9 +350,9 @@
     const person = D.people[state.role] || D.people.teen;
     const frozen = isFrozen();
     return '<section class="bankcard' + (frozen ? ' is-frozen' : '') + '">' +
-      '<div class="bankcard-top"><span>' + esc(person.card) + '</span><span class="wordmark">Shield</span></div>' +
+      '<div class="bankcard-top"><span>' + esc(person.card) + '</span><span class="pan">' + (state.role === 'adult' ? '·· 9034' : '·· 4821') + '</span></div>' +
       '<div class="balance">' + esc(person.balance) + '</div>' +
-      '<div class="bankcard-foot">' + (frozen ? 'Payments frozen' : 'Basic protection on · free') + '</div>' +
+      '<div class="bankcard-foot"><span>Shield+</span><span>' + (frozen ? 'Payments frozen' : 'Protection on') + '</span></div>' +
       '</section>';
   }
 
@@ -357,25 +363,19 @@
   function viewHome() {
     const person = D.people[state.role];
     const frozen = isFrozen();
-    const lead = state.role === 'adult'
-      ? 'The check and the red button are free. The bank pays for them. A subscription is only for warning your mom.'
-      : 'You can check a link or a call here. You do not have to ask friends, and you do not have to tell mom straight away.';
     return demoBar() + '<section class="view home">' +
-      '<p class="kicker">Shield is here</p>' +
-      '<h1>' + (frozen ? 'Card on pause' : 'Hi, ' + esc(person.name)) + '</h1>' +
-      '<p class="lead">' + lead + '</p>' +
+      '<p class="hello">' + (frozen ? 'Card on pause' : 'Hi, ' + esc(person.name)) + '</p>' +
       cardBlock() +
-      '<button type="button" class="situation" data-act="open-pay">' +
-        '<span class="sit-kicker">Walk through a case</span>' +
-        '<span class="sit-title">They are on the phone and want the money moved to a “safe account”</span>' +
-        '<span class="sit-more">Open the transfer and see where it stops</span>' +
+      '<button type="button" class="alert" data-act="open-pay">' +
+        '<span class="alert-kicker">Needs a decision</span>' +
+        '<span class="alert-title">18,400 RUB · safe account</span>' +
+        '<span class="alert-more">Unknown number is on the line.<br>Review the transfer before it goes out.</span>' +
       '</button>' +
-      '<div class="row2">' +
-        '<button type="button" class="btn block" data-act="go" data-to="check">Check a message</button>' +
-        '<button type="button" class="btn block ghost" data-act="go" data-to="family">' + (state.role === 'adult' ? 'Family' : 'What mom sees') + '</button>' +
-      '</div>' +
       '<button type="button" class="panic-cta" data-act="freeze">I am being scammed</button>' +
-      '<p class="fine-in">The button freezes the card immediately. It is not a complaint and not a call with an operator.</p>' +
+      '<div class="qa">' +
+        '<button type="button" data-act="go" data-to="check"><b>Check</b><small>Text or a link</small></button>' +
+        '<button type="button" data-act="go" data-to="family"><b>' + (state.role === 'adult' ? 'Family' : 'Mom') + '</b><small>' + (state.role === 'adult' ? 'Cover someone older' : 'Risk, not purchases') + '</small></button>' +
+      '</div>' +
       '</section>';
   }
 
@@ -460,15 +460,16 @@
     });
     if (state.typing) thread += '<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>';
     const empty = state.thread.length ? '' :
-      '<div class="intro"><p class="kicker">Check</p><h1>Paste what felt off</h1>' +
-      '<p class="lead">Chats are not read in the background. The text stays on this page and is not sent anywhere. The answer is chosen from known schemes.</p></div>';
+      '<div class="intro"><h1>Check</h1>' +
+      '<p class="lead">Paste a message or a link. It stays on this page.</p></div>';
     const shotBlock = state.thread.length ? '' :
-      '<p class="section-label">Or a sample screenshot</p><div class="shots">' + shots + '</div>';
-    return demoBar() + '<section class="view check">' + empty +
+      '<p class="section-label">Screenshots</p><div class="shots">' + shots + '</div>';
+    return demoBar() + '<section class="view check"><div class="check-body">' + empty +
       '<div class="thread">' + thread + '</div>' +
       shotBlock +
-      '<p class="section-label">Ready situations</p><div class="chips">' + chips + '</div>' +
+      '<p class="section-label">Common checks</p><div class="chips">' + chips + '</div>' +
       '<details class="hints"><summary>What you can type in your own words</summary><div class="chips">' + samples + '</div></details>' +
+      '</div>' +
       '<form class="composer" data-act="ask-form" autocomplete="off">' +
         '<label class="sr" for="q">Message text, link, or number</label>' +
         '<textarea id="q" rows="2" maxlength="600" placeholder="Paste a message, a link, or a number"' + (state.typing ? ' disabled' : '') + '></textarea>' +
@@ -509,7 +510,7 @@
     }
     return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">Home</button>' +
       '<p class="kicker">Transfer</p><h1>18,400 RUB</h1>' +
-      '<div class="call-banner">Unknown number on the line. The call is part of the demo.</div>' +
+      '<div class="call-banner">Unknown number is calling.</div>' +
       '<dl class="pay">' +
         '<div><dt>From</dt><dd>' + esc(person.card) + ' · ' + esc(person.balance) + '</dd></div>' +
         '<div><dt>To</dt><dd>Ivan P. · fictional recipient</dd></div>' +
@@ -677,7 +678,7 @@
     return demoBar() + '<section class="view"><p class="kicker">Family</p><h1>Free for you. Optional for mom.</h1>' +
       '<p class="lead">You do not pay for your own check and freeze. In the interviews people called that the bank’s job. They were willing to pay to cover a mom or a grandparent.</p>' +
       '<button type="button" class="btn' + (state.adultCare ? '' : ' ghost') + '" data-act="toggle-care">' +
-        (state.adultCare ? 'Mom’s protection is on in the demo' : 'Turn on mom’s protection in the demo') + '</button>' +
+        (state.adultCare ? 'Mom’s protection is on' : 'Turn on mom’s protection') + '</button>' +
       '<p class="fine-in">' + esc(D.price.care) + '. Payment does not go through in the prototype. Gleb’s mom does not see his purchases, and Gleb does not see hers.</p>' +
       '<p class="section-label">Signals mom would have seen</p>' + items +
       '</section>';
@@ -696,13 +697,13 @@
         '<p class="lead">Parents in the interviews called this a fair price for knowing the risk without becoming a warden.</p>' +
         '<h2>Included</h2>' + list(['a signal that the child had a risk', 'that the card was frozen, if the child chose to say so', 'a line for talking without a punishment']) +
         '<h2>Not included</h2>' + list(['the purchase feed', 'the child’s balance', 'chat texts', 'the right to close the card as a punishment']) +
-        '<div class="callout">The prototype does not charge for the subscription. In the demo you can already look at the circuit.</div></section>';
+        '<div class="callout">Nothing is charged here. The family circuit is already open.</div></section>';
     }
     if (state.role === 'adult') {
       return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Back to family</button>' +
         '<p class="kicker">Two layers</p><h1>0 RUB for yourself</h1>' +
         '<p class="lead">The message check and the red button come with the bank. Protecting older relatives is separate, ' + esc(D.price.care) + '.</p>' +
-        '<button type="button" class="btn" data-act="toggle-care">' + (state.adultCare ? 'Turn mom’s demo protection off' : 'Turn mom’s demo protection on') + '</button></section>';
+        '<button type="button" class="btn" data-act="toggle-care">' + (state.adultCare ? 'Turn mom’s protection off' : 'Turn mom’s protection on') + '</button></section>';
     }
     return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Back</button>' +
       '<p class="kicker">Money</p><h1>You are not charged for protection</h1>' +
@@ -711,7 +712,7 @@
   }
 
   function viewMore() {
-    return demoBar() + '<section class="view"><p class="kicker">About the prototype</p><h1>Shield+</h1>' +
+    return demoBar() + '<section class="view"><p class="kicker">Account</p><h1>Shield+</h1>' +
       '<p class="lead">A course prototype of in-bank protection for customers aged 14–25. This is not a bank and not a live anti-fraud system.</p>' +
       '<h2>What you can press</h2>' + list([
         'Check: paste text, a link, or pick a screenshot.',
@@ -726,7 +727,7 @@
       ]) +
       '<h2>Team</h2><p>Daria Mikhailova, Ekaterina Sviridenko, Sofya Minenko, Victoria Naryzhnaya, Ekaterina Prokofeva, Daria Shilova.</p>' +
       '<p class="fine-in">Product Management course. Early customers in the work are families with teenagers 14–17. Ages 18–25 come later and pay to cover relatives, not for basic protection.</p>' +
-      '<button type="button" class="btn ghost" data-act="reset">Reset the demo</button></section>';
+      '<button type="button" class="btn ghost" data-act="reset">Reset</button></section>';
   }
 
   function viewFor(screen) {
@@ -822,18 +823,16 @@
     if (state.role === 'parent' && ['home', 'pay', 'panic', 'steps', 'crisis'].indexOf(screen) !== -1) screen = 'family';
     app.innerHTML = viewFor(screen);
     nav.innerHTML = renderNav();
-    nav.className = state.role === 'parent' ? 'parent-nav' : '';
-    paintStatus();
+    nav.className = 'nav' + (state.role === 'parent' ? ' parent-nav' : '');
+    paintAccount();
     const changed = prev.screen !== state.screen;
     const grew = state.thread.length !== prev.n || state.typing !== prev.typing;
     render.prev = { screen: state.screen, n: state.thread.length, typing: state.typing };
     if (state.screen === 'check' && (changed || grew)) {
       const nodes = app.querySelectorAll('.bubble, .verdict, .typing');
       const last = nodes[nodes.length - 1];
-      const composer = app.querySelector('.composer');
       if (last) {
-        const reserve = (composer ? composer.offsetHeight : 0) + 12;
-        const overflow = last.getBoundingClientRect().bottom - (app.getBoundingClientRect().bottom - reserve);
+        const overflow = last.getBoundingClientRect().bottom - (app.getBoundingClientRect().bottom - 12);
         if (overflow > 0) app.scrollTop += overflow;
       }
     } else if (changed) {
@@ -910,7 +909,7 @@
     } else if (act === 'toggle-care') {
       state.adultCare = !state.adultCare;
       render();
-      toast(state.adultCare ? 'Mom’s protection is on in the demo' : 'Mom’s protection is off');
+      toast(state.adultCare ? 'Mom’s protection is on' : 'Mom’s protection is off');
     } else if (act === 'copy') copyScript();
     else if (act === 'reset') resetDemo();
   }
