@@ -227,12 +227,12 @@
     addEvent({
       who: who,
       level: 'stop',
-      title: who === 'adult' ? 'Gleb froze the card and reported the risk himself' : 'Card frozen. Masha reported the risk herself',
+      title: 'Card frozen. The risk was reported',
       detail: 'Balance, purchases, and chats stay hidden.',
       kind: 'freeze',
       ref: 'freeze-' + who
     });
-    toast(who === 'adult' ? 'A signal for Gleb’s mom is saved under Family' : 'Mom got one line, with no purchases');
+    toast('The parent got one line: the risk level, not the transactions');
     render();
   }
 
@@ -257,7 +257,7 @@
       kind: 'check',
       ref: ref
     });
-    toast(who === 'adult' ? 'A signal for Gleb’s mom is saved under Family' : 'Mom only got the risk level');
+    toast('The parent only got the risk level');
     render();
   }
 
@@ -334,8 +334,8 @@
   function paintAccount() {
     const slot = document.getElementById('account');
     if (!slot) return;
-    const roles = [['teen', 'Masha, 16'], ['adult', 'Gleb, 22'], ['parent', 'Anna, mom']];
-    slot.innerHTML = '<span class="who">Try as</span><label class="sr" for="role">Who is using the app</label><select id="role" data-act="role-select">' +
+    const roles = [['teen', '14–17'], ['adult', '18–25'], ['parent', 'Parent']];
+    slot.innerHTML = '<label class="sr" for="role">Segment</label><select id="role" data-act="role-select">' +
       roles.map(function (item) {
         return '<option value="' + item[0] + '"' + (state.role === item[0] ? ' selected' : '') + '>' + item[1] + '</option>';
       }).join('') +
@@ -361,25 +361,22 @@
   }
 
   function viewHome() {
-    const person = D.people[state.role];
     const frozen = isFrozen();
-    const momTitle = state.role === 'adult' ? 'Warn mom, if you want' : 'See the screen mom gets';
     return '<section class="view home">' +
-      '<p class="hello">' + (frozen ? 'The card is frozen' : 'Hi, ' + esc(person.name)) + '</p>' +
-      '<p class="lead">Someone is rushing you on the phone. Pick what to do.</p>' +
-      '<p class="balance-line">' + esc(person.card) + ' · ' + esc(person.balance) + (frozen ? ' · payments paused' : ' · payments open') + '</p>' +
+      '<p class="kicker">Shield+</p>' +
+      '<h1>Inside the banking app</h1>' +
+      '<p class="lead">A check for a link or a screenshot, a red button that freezes operations, and a parent view of the risk level without the transactions.</p>' +
       '<div class="paths-app">' +
-        '<button type="button" class="path" data-act="open-pay"><span class="path-n">1</span><span><b>A caller wants 18,400 RUB sent to a “safe account”</b><small>Open the transfer. The money stays on the card.</small></span><span class="path-go">Open</span></button>' +
-        '<button type="button" class="path" data-act="go" data-to="check"><span class="path-n">2</span><span><b>A message or a link looks wrong</b><small>Paste it, or tap an example. You get a plain answer.</small></span><span class="path-go">Check</span></button>' +
-        '<button type="button" class="path" data-act="go" data-to="panic"><span class="path-n">3</span><span><b>' + (frozen ? 'The card is already frozen' : 'Freeze the card') + '</b><small>' + (frozen ? 'New payments are stopped. Open this when the call is over.' : 'New payments stop. Your money stays on the card.') + '</small></span><span class="path-go">' + (frozen ? 'See it' : 'Freeze') + '</span></button>' +
-        '<button type="button" class="path" data-act="go" data-to="family"><span class="path-n">4</span><span><b>' + momTitle + '</b><small>' + (state.role === 'adult' ? 'Your check is free. Paying only sends a signal to mom.' : 'She sees the risk. Not purchases, not the text you paste.') + '</small></span><span class="path-go">Open</span></button>' +
+        '<button type="button" class="path" data-act="go" data-to="check"><span class="path-n">1</span><span><b>Screenshot and link check</b><small>A plain-language explanation of the risk.</small></span><span class="path-go">Open</span></button>' +
+        '<button type="button" class="path" data-act="go" data-to="panic"><span class="path-n">2</span><span><b>I’m being scammed</b><small>One tap freezes operations. Then a step-by-step checklist.</small></span><span class="path-go">' + (frozen ? 'Frozen' : 'Open') + '</span></button>' +
+        '<button type="button" class="path" data-act="go" data-to="family"><span class="path-n">3</span><span><b>Parental Risk Alert</b><small>The parent sees the risk level, not the transactions.</small></span><span class="path-go">Open</span></button>' +
       '</div></section>';
   }
 
   function shareBox(item, query) {
     if (item.level === 'ok' || state.role === 'parent') {
       return state.role === 'parent'
-        ? '<div class="sharebox"><p>This check is for you. Nothing is sent to Masha. She has her own button and her own screen.</p></div>'
+        ? '<div class="sharebox"><p>This check stays here. It is not sent to the child.</p></div>'
         : '';
     }
     const who = actor();
@@ -395,7 +392,7 @@
     if (sent) {
       return '<div class="sharebox"><p>One line already went out: “' + esc(item.parentSignal) + '”. The message text was not attached.</p></div>';
     }
-    const whoSees = state.role === 'adult' ? 'Gleb’s mom will see' : 'Mom will see';
+    const whoSees = 'The parent will see';
     return '<div class="sharebox"><p>' + whoSees + ' only this: “' + esc(item.parentSignal) + '”. The text you pasted, the balance, and purchases do not go with it.</p>' +
       '<button type="button" class="btn small" data-act="notify" data-preset="' + esc(item.id && query ? '' : '') + '" data-query="' + esc(query) + '" data-preset-id="' + esc(item.presetUsed || '') + '">Send the signal</button></div>';
   }
@@ -482,7 +479,7 @@
       const shared = alreadySent('pay-' + who, who);
       let notice;
       if (state.role === 'adult' && !state.adultCare) {
-        notice = 'Family protection is off: Gleb’s mom was not told. The transfer is still stopped.';
+        notice = 'The parent was not told. The transfer is still stopped.';
       } else if (state.role === 'teen' && !state.familyOn) {
         notice = 'The family circuit is off: mom was not told. The transfer is still stopped.';
       } else if (shared) {
@@ -498,7 +495,7 @@
           '<button type="button" class="btn" data-act="pay-cancel">Do not send</button></div></section>';
       }
       return demoBar() + '<section class="view"><p class="kicker">Shield stopped the transfer</p><h1>Stop. This looks like a scam</h1>' +
-        '<p class="lead">A “safe account” is a common phone scheme. The money is still on the card: ' + esc(person.balance) + '. ' +
+        '<p class="lead">A “safe account” is the scheme from the interviews. The payment was not confirmed. ' +
         (state.onCall ? 'While the call is going, this is a bad moment to decide on a transfer.' : 'Even without a call, that payment purpose is already a reason to stop.') + '</p>' +
         '<div class="callout">' + esc(notice) + '</div>' +
         '<div class="stack"><button type="button" class="btn" data-act="pay-cancel">Do not send</button>' +
@@ -506,18 +503,15 @@
         '<button type="button" class="btn ghost" data-act="pay-insist">I still want to send it</button></div></section>';
     }
     return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">Home</button>' +
-      '<p class="kicker">The caller wants this payment</p><h1>18,400 RUB</h1>' +
-      '<p class="lead">They said it is a safe account. The bank does not ask you to move money to save it. Press the red button to see the warning. The money does not leave in this prototype.</p>' +
-      '<div class="call-banner">Unknown number is calling.</div>' +
+      '<p class="kicker">Before confirmation</p><h1>Stop, this is a scam</h1>' +
+      '<p class="lead">The purpose of this payment is a “safe account”. Confirming it is the moment the money would leave.</p>' +
       '<dl class="pay">' +
-        '<div><dt>From</dt><dd>' + esc(person.card) + ' · ' + esc(person.balance) + '</dd></div>' +
-        '<div><dt>To</dt><dd>Ivan P. · fictional recipient</dd></div>' +
         '<div><dt>Purpose</dt><dd>Safe account</dd></div>' +
       '</dl>' +
       '<label class="switchline"><input type="checkbox" id="oncall" checked><span>I am talking to this person right now</span></label>' +
       (frozen
         ? '<p class="callout">The card is frozen, so the transfer button is closed.</p><button type="button" class="btn" data-act="go" data-to="panic">Go to the freeze</button>'
-        : '<p class="fine-in">Stopping here can tell mom that there was a risk. She will not see the amount.</p><button type="button" class="btn danger block" data-act="pay-submit">Try to send</button>') +
+        : '<p class="fine-in">The parent can be told there was a risk. The amount is not included.</p><button type="button" class="btn danger block" data-act="pay-submit">Confirm</button>') +
       '</section>';
   }
 
@@ -529,7 +523,7 @@
     let share = '';
     if (frozen && allowShare && !shared) {
       share = '<div class="sharebox"><p>' + (who === 'adult'
-        ? 'You can warn Gleb’s mom with one line. She will not see your purchases.'
+        ? 'You can tell the parent in one line. They will not see transactions.'
         : 'You can warn mom with one line: the card is frozen, there was a risk. She will not see purchases or chats. The card cannot be taken away because of this.') + '</p>' +
         '<button type="button" class="btn small" data-act="share-freeze">Tell her</button></div>';
     } else if (frozen && shared) {
@@ -633,33 +627,31 @@
   function viewParentDash() {
     const level = dial();
     const copy = {
-      calm: ['Calm', 'There is no open signal. Masha’s purchases will not appear here. That is on purpose.'],
-      watch: ['A doubt', 'Masha checked something suspicious. The text she pasted stays hidden.'],
-      high: ['High risk', 'There was a dangerous situation. This prototype does not move money.'],
-      frozen: ['Card frozen', 'Masha stopped payments. This is protection. There is no button here to take the card because of a signal.']
+      calm: ['Calm', 'There is no open signal. Transactions do not appear here.'],
+      watch: ['A doubt', 'Something suspicious was checked. The text stays hidden.'],
+      high: ['High risk', 'There was a dangerous situation. This view does not show transactions.'],
+      frozen: ['Card frozen', 'Operations were stopped. There is no button here to take the card away.']
     }[level];
-    const gate = state.familyOn ? '' : '<div class="callout">Masha turned new signals off. Older lines below stay if they were already there. Purchases stay hidden either way.</div>';
-    return demoBar() + '<section class="view"><p class="kicker">You are Anna, Masha’s mom</p><h1>' + esc(copy[0]) + '</h1>' +
+    const gate = state.familyOn ? '' : '<div class="callout">New signals are off. Transactions stay hidden either way.</div>';
+    return demoBar() + '<section class="view"><p class="kicker">Parental Risk Alert</p><h1>' + esc(copy[0]) + '</h1>' +
       '<p class="lead">' + esc(copy[1]) + '</p>' + meter(level) + gate +
-      '<div class="hidden-box"><p class="section-label">Hidden on purpose</p><p>Balance, purchase feed, who Masha writes to, and the text of the check.</p></div>' +
+      '<div class="hidden-box"><p class="section-label">Not shown</p><p>Transactions, balance, and the text of the check.</p></div>' +
       '<p class="section-label">Signals</p>' +
-      eventList('teen', { title: 'A risky transfer was stopped', detail: 'The line will look like this if Masha stops a dangerous transfer. The amount and the shop will not be here.' }) +
-      '<div class="stack"><button type="button" class="btn" data-act="go" data-to="guide">What to say to her</button>' +
+      eventList('teen', { title: 'A risky transfer was stopped', detail: 'The line shows the risk. It does not show the amount or the transaction.' }) +
+      '<div class="stack"><button type="button" class="btn" data-act="go" data-to="guide">What is not shown</button>' +
       '<button type="button" class="btn ghost" data-act="go" data-to="check">Check your own message</button>' +
       '<button type="button" class="btn ghost" data-act="go" data-to="plan">Subscription ' + esc(D.price.family) + '</button></div></section>';
   }
 
   function viewGuide() {
     return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="family">Back to the overview</button>' +
-      '<p class="kicker">No interrogation</p><h1>What to say to Masha</h1>' +
-      '<p class="lead">In the interviews, teenagers stayed quiet because they were afraid of losing the card. The line below does not do that.</p>' +
-      '<blockquote class="scriptbox">' + esc(D.parentScript) + '</blockquote>' +
-      '<button type="button" class="btn" data-act="copy">Copy the line</button></section>';
+      '<p class="kicker">Parental Risk Alert</p><h1>Risk level, not transactions</h1>' +
+      '<p class="lead">The parent sees that there was a risk. The parent does not see transactions.</p></section>';
   }
 
   function viewTeenPrivacy() {
-    return demoBar() + '<section class="view"><p class="kicker">Family circuit</p><h1>Mom sees the risk, not the purchases</h1>' +
-      '<p class="lead">After 14, parents lose the transaction feed. Shield does not give that feed back.</p>' +
+    return demoBar() + '<section class="view"><p class="kicker">Family Circuit</p><h1>Risk level, not transactions</h1>' +
+      '<p class="lead">The parent sees the risk level. The parent does not see transactions.</p>' +
       '<div class="split"><div><h2>Visible</h2>' + list(['the risk level', 'that the card is frozen, if you chose to say so', 'that a transfer was stopped, without the amount']) + '</div>' +
       '<div><h2>Not visible</h2>' + list(['the balance', 'purchases and recipients', 'chats', 'the text you check']) + '</div></div>' +
       '<button type="button" class="btn' + (state.familyOn ? '' : ' ghost') + '" data-act="toggle-family">' +
@@ -677,7 +669,7 @@
       '<p class="lead">You do not pay for your own check and freeze. In the interviews people called that the bank’s job. They were willing to pay to cover a mom or a grandparent.</p>' +
       '<button type="button" class="btn' + (state.adultCare ? '' : ' ghost') + '" data-act="toggle-care">' +
         (state.adultCare ? 'Mom’s protection is on' : 'Turn on mom’s protection') + '</button>' +
-      '<p class="fine-in">' + esc(D.price.care) + '. Payment does not go through in the prototype. Gleb’s mom does not see his purchases, and Gleb does not see hers.</p>' +
+      '<p class="fine-in">' + esc(D.price.care) + '. The basic check and the freeze stay free. Neither side sees the other’s transactions.</p>' +
       '<p class="section-label">Signals mom would have seen</p>' + items +
       '</section>';
   }
@@ -746,8 +738,8 @@
   function navItems() {
     if (state.role === 'parent') {
       return [
-        ['family', 'Masha', 'home'],
-        ['guide', 'What to say', 'chat'],
+        ['family', 'Risk', 'home'],
+        ['guide', 'Not shown', 'chat'],
         ['plan', 'Price', 'card'],
         ['more', 'More', 'more']
       ];
@@ -756,7 +748,7 @@
       ['home', 'Home', 'home'],
       ['check', 'Check', 'search'],
       ['panic', 'Freeze', 'stop'],
-      ['family', state.role === 'adult' ? 'Family' : 'Mom', 'people'],
+      ['family', 'Parent', 'people'],
       ['more', 'More', 'more']
     ];
   }

@@ -15,7 +15,7 @@
     parent: { name: 'Anna', child: 'Masha' }
   };
 
-  const price = { family: '250 RUB/month', care: '350 RUB/month' };
+  const price = { family: '250 RUB/month', care: '300–500 RUB/month' };
 
   const parentScript = 'Masha, I can only see that there was a risk. I do not know what you bought, and I will not take the card away. If you want, we can sort it out together. If not, just know I am here.';
 
