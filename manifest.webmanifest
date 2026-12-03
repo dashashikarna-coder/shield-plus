@@ -1,10 +1,10 @@
 {
-  "name": "Shield+ prototype",
-  "short_name": "Shield+",
+  "name": "NOVA BANK",
+  "short_name": "NOVA BANK",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3efe7",
-  "theme_color": "#0e4f45",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0b1f44",
   "lang": "en",
   "icons": [
     {

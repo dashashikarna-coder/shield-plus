@@ -305,7 +305,7 @@
       id: 'block-link',
       chip: 'Account will be blocked',
       sample: 'Your account will be blocked in 15 minutes. Confirm your identity: https://alfa-id-secure.ru/login',
-      patterns: [['заблок', 'счет'], ['подтвердите личность'], ['alfa-id'], ['15 минут'], ['15 minutes'], ['confirm your identity'], ['account will be blocked']],
+      patterns: [['заблок', 'счет'], ['подтвердите личность'], ['alfa-id'], ['15 минут'], ['15 minutes'], ['confirm your identity'], ['account will be blocked'], ['card', 'blocked'], ['confirm your account']],
       level: 'stop',
       title: 'Stop. This is not a message from the bank',
       why: [
