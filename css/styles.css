@@ -67,6 +67,7 @@ button { cursor: pointer; }
   letter-spacing: -0.04em;
   font-size: 16px;
 }
+#account { display: flex; align-items: center; gap: 6px; }
 #account select {
   border: 0;
   background: var(--bg);
@@ -74,6 +75,7 @@ button { cursor: pointer; }
   font-weight: 800;
   padding: 8px 12px;
 }
+.who { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .workspace { flex: 1; min-height: 0; min-width: 0; width: 100%; position: relative; display: flex; flex-direction: column; overflow: hidden; }
 .kicker {
   margin: 0 0 8px;
@@ -98,12 +100,41 @@ button { cursor: pointer; }
   scrollbar-color: #d5ddd8 transparent;
 }
 .hello {
-  margin: 2px 0 12px;
+  margin: 2px 0 8px;
   font-size: 28px;
   line-height: 1.1;
   letter-spacing: -0.04em;
   font-weight: 800;
 }
+.balance-line { margin: 0 0 14px; font-size: 14px; font-weight: 700; color: var(--muted); max-width: 100%; }
+.paths-app { display: grid; gap: 10px; }
+.path {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+.path b { display: block; font-size: 15px; line-height: 1.3; letter-spacing: -0.02em; }
+.path small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.35; }
+.path-n {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.path-go { color: var(--pine); font-weight: 800; }
 .alert {
   width: 100%;
   min-width: 0;
@@ -138,7 +169,7 @@ button { cursor: pointer; }
 .qa b { display: block; font-size: 15px; letter-spacing: -0.02em; }
 .qa small { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.35; font-weight: 600; }
 
-.view { overflow-wrap: break-word; max-width: 100%; }
+.view { overflow-wrap: break-word; min-width: 0; width: 100%; max-width: 100%; }
 .alert, .qa button, .bankcard, .panic-cta { max-width: 100%; min-width: 0; }
 .alert > span, .qa b, .qa small { max-width: 100%; }
 .view h1 {
@@ -537,11 +568,23 @@ textarea {
 
 @media (max-width: 959px) {
   body { background: var(--bg); overflow: hidden; }
-  .app-frame { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; }
-  .view, .check-body, .thread, .verdict, .sharebox, .shot, .alert, .bubble {
+  .app-frame, .workspace, .app { width: 100vw; max-width: 100vw; }
+  .app-frame { height: 100dvh; margin: 0; border-radius: 0; }
+  .who { display: none; }
+  #account select { max-width: 118px; font-size: 13px; padding: 6px 8px; }
+  .view, .paths-app, .path, .check-body, .thread, .verdict, .sharebox, .shot, .alert, .bubble {
+    width: 100%;
     max-width: 100%;
   }
-  .view { width: 100%; max-width: calc(100vw - 32px); }
+  .path { display: block; }
+  .path-n { margin-bottom: 8px; }
+  .lead, .balance-line, .path b, .path small, .hello {
+    display: block;
+    max-width: calc(100vw - 40px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .path-go { display: inline-block; margin-top: 8px; }
   .chip { max-width: 100%; white-space: normal; text-align: left; }
   .clean li, .sharebox p, .shot-line, .verdict h2, .lead { overflow-wrap: anywhere; }
 }

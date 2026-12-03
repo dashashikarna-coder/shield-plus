@@ -334,8 +334,8 @@
   function paintAccount() {
     const slot = document.getElementById('account');
     if (!slot) return;
-    const roles = [['teen', 'Masha'], ['adult', 'Gleb'], ['parent', 'Anna']];
-    slot.innerHTML = '<label class="sr" for="role">Account</label><select id="role" data-act="role-select">' +
+    const roles = [['teen', 'Masha, 16'], ['adult', 'Gleb, 22'], ['parent', 'Anna, mom']];
+    slot.innerHTML = '<span class="who">Try as</span><label class="sr" for="role">Who is using the app</label><select id="role" data-act="role-select">' +
       roles.map(function (item) {
         return '<option value="' + item[0] + '"' + (state.role === item[0] ? ' selected' : '') + '>' + item[1] + '</option>';
       }).join('') +
@@ -363,20 +363,17 @@
   function viewHome() {
     const person = D.people[state.role];
     const frozen = isFrozen();
-    return demoBar() + '<section class="view home">' +
-      '<p class="hello">' + (frozen ? 'Card on pause' : 'Hi, ' + esc(person.name)) + '</p>' +
-      cardBlock() +
-      '<button type="button" class="alert" data-act="open-pay">' +
-        '<span class="alert-kicker">Needs a decision</span>' +
-        '<span class="alert-title">18,400 RUB · safe account</span>' +
-        '<span class="alert-more">Unknown number is on the line.<br>Review the transfer before it goes out.</span>' +
-      '</button>' +
-      '<button type="button" class="panic-cta" data-act="freeze">I am being scammed</button>' +
-      '<div class="qa">' +
-        '<button type="button" data-act="go" data-to="check"><b>Check</b><small>Text or a link</small></button>' +
-        '<button type="button" data-act="go" data-to="family"><b>' + (state.role === 'adult' ? 'Family' : 'Mom') + '</b><small>' + (state.role === 'adult' ? 'Cover someone older' : 'Risk, not purchases') + '</small></button>' +
-      '</div>' +
-      '</section>';
+    const momTitle = state.role === 'adult' ? 'Warn mom, if you want' : 'See the screen mom gets';
+    return '<section class="view home">' +
+      '<p class="hello">' + (frozen ? 'The card is frozen' : 'Hi, ' + esc(person.name)) + '</p>' +
+      '<p class="lead">Someone is rushing you on the phone. Pick what to do.</p>' +
+      '<p class="balance-line">' + esc(person.card) + ' · ' + esc(person.balance) + (frozen ? ' · payments paused' : ' · payments open') + '</p>' +
+      '<div class="paths-app">' +
+        '<button type="button" class="path" data-act="open-pay"><span class="path-n">1</span><span><b>A caller wants 18,400 RUB sent to a “safe account”</b><small>Open the transfer. The money stays on the card.</small></span><span class="path-go">Open</span></button>' +
+        '<button type="button" class="path" data-act="go" data-to="check"><span class="path-n">2</span><span><b>A message or a link looks wrong</b><small>Paste it, or tap an example. You get a plain answer.</small></span><span class="path-go">Check</span></button>' +
+        '<button type="button" class="path" data-act="go" data-to="panic"><span class="path-n">3</span><span><b>' + (frozen ? 'The card is already frozen' : 'Freeze the card') + '</b><small>' + (frozen ? 'New payments are stopped. Open this when the call is over.' : 'New payments stop. Your money stays on the card.') + '</small></span><span class="path-go">' + (frozen ? 'See it' : 'Freeze') + '</span></button>' +
+        '<button type="button" class="path" data-act="go" data-to="family"><span class="path-n">4</span><span><b>' + momTitle + '</b><small>' + (state.role === 'adult' ? 'Your check is free. Paying only sends a signal to mom.' : 'She sees the risk. Not purchases, not the text you paste.') + '</small></span><span class="path-go">Open</span></button>' +
+      '</div></section>';
   }
 
   function shareBox(item, query) {
@@ -460,14 +457,14 @@
     });
     if (state.typing) thread += '<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>';
     const empty = state.thread.length ? '' :
-      '<div class="intro"><h1>Check</h1>' +
-      '<p class="lead">Paste a message or a link. It stays on this page.</p></div>';
+      '<div class="intro"><h1>Check a message</h1>' +
+      '<p class="lead">Tap an example, or paste your own text in the box. Nothing is sent to the bank.</p></div>';
     const shotBlock = state.thread.length ? '' :
       '<p class="section-label">Screenshots</p><div class="shots">' + shots + '</div>';
     return demoBar() + '<section class="view check"><div class="check-body">' + empty +
       '<div class="thread">' + thread + '</div>' +
       shotBlock +
-      '<p class="section-label">Common checks</p><div class="chips">' + chips + '</div>' +
+      '<p class="section-label">Examples</p><div class="chips">' + chips + '</div>' +
       '<details class="hints"><summary>What you can type in your own words</summary><div class="chips">' + samples + '</div></details>' +
       '</div>' +
       '<form class="composer" data-act="ask-form" autocomplete="off">' +
@@ -509,7 +506,8 @@
         '<button type="button" class="btn ghost" data-act="pay-insist">I still want to send it</button></div></section>';
     }
     return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">Home</button>' +
-      '<p class="kicker">Transfer</p><h1>18,400 RUB</h1>' +
+      '<p class="kicker">The caller wants this payment</p><h1>18,400 RUB</h1>' +
+      '<p class="lead">They said it is a safe account. The bank does not ask you to move money to save it. Press the red button to see the warning. The money does not leave in this prototype.</p>' +
       '<div class="call-banner">Unknown number is calling.</div>' +
       '<dl class="pay">' +
         '<div><dt>From</dt><dd>' + esc(person.card) + ' · ' + esc(person.balance) + '</dd></div>' +
@@ -519,7 +517,7 @@
       '<label class="switchline"><input type="checkbox" id="oncall" checked><span>I am talking to this person right now</span></label>' +
       (frozen
         ? '<p class="callout">The card is frozen, so the transfer button is closed.</p><button type="button" class="btn" data-act="go" data-to="panic">Go to the freeze</button>'
-        : '<p class="fine-in">If the family circuit is on, stopping this sends only the fact of the risk. Mom does not see the amount.</p><button type="button" class="btn danger block" data-act="pay-submit">Send</button>') +
+        : '<p class="fine-in">Stopping here can tell mom that there was a risk. She will not see the amount.</p><button type="button" class="btn danger block" data-act="pay-submit">Try to send</button>') +
       '</section>';
   }
 
@@ -551,13 +549,13 @@
         '<button type="button" class="btn ghost" data-act="arm-off">Keep it</button></div></div>';
     }
     return demoBar() + '<section class="view"><button type="button" class="back" data-act="go" data-to="home">Home</button>' +
-      '<div class="freeze-hero"><p class="kicker">Red button</p><h1>' + (frozen ? 'Card frozen' : 'Payments are not stopped') + '</h1>' +
+      '<div class="freeze-hero"><p class="kicker">Freeze</p><h1>' + (frozen ? 'Card frozen' : 'Freeze the card') + '</h1>' +
       '<p class="lead">' + (frozen
         ? 'New transfers and payments will not go through. The balance stays. This is a pause, not a punishment.'
-        : 'Press the button again if the card still needs to be stopped.') + '</p></div>' +
+        : 'The red button stops new payments immediately. Your money stays on the card. After that, pick what already happened.') + '</p></div>' +
       (frozen ? '' : '<button type="button" class="panic-cta" data-act="freeze">Freeze the card</button>') +
       share + unfreeze +
-      '<h2>What has already happened?</h2><div class="choices">' + choices + '</div>' +
+      '<h2>What already happened?</h2><p class="lead">Pick one. You get a short checklist, not a lecture.</p><div class="choices">' + choices + '</div>' +
       '<div class="stack"><button type="button" class="btn" data-act="crisis">Hard to think — open the chat</button>' +
       (frozen ? '<button type="button" class="btn ghost" data-act="arm-on">Lift the freeze</button>' : '') +
       '</div></section>';
@@ -641,7 +639,7 @@
       frozen: ['Card frozen', 'Masha stopped payments. This is protection. There is no button here to take the card because of a signal.']
     }[level];
     const gate = state.familyOn ? '' : '<div class="callout">Masha turned new signals off. Older lines below stay if they were already there. Purchases stay hidden either way.</div>';
-    return demoBar() + '<section class="view"><p class="kicker">Family circuit</p><h1>' + esc(copy[0]) + '</h1>' +
+    return demoBar() + '<section class="view"><p class="kicker">You are Anna, Masha’s mom</p><h1>' + esc(copy[0]) + '</h1>' +
       '<p class="lead">' + esc(copy[1]) + '</p>' + meter(level) + gate +
       '<div class="hidden-box"><p class="section-label">Hidden on purpose</p><p>Balance, purchase feed, who Masha writes to, and the text of the check.</p></div>' +
       '<p class="section-label">Signals</p>' +
@@ -748,17 +746,17 @@
   function navItems() {
     if (state.role === 'parent') {
       return [
-        ['family', 'Overview', 'home'],
-        ['guide', 'Support', 'chat'],
-        ['plan', 'Subscription', 'card'],
+        ['family', 'Masha', 'home'],
+        ['guide', 'What to say', 'chat'],
+        ['plan', 'Price', 'card'],
         ['more', 'More', 'more']
       ];
     }
     return [
       ['home', 'Home', 'home'],
       ['check', 'Check', 'search'],
-      ['panic', 'Stop', 'stop'],
-      ['family', 'Family', 'people'],
+      ['panic', 'Freeze', 'stop'],
+      ['family', state.role === 'adult' ? 'Family' : 'Mom', 'people'],
       ['more', 'More', 'more']
     ];
   }
@@ -785,7 +783,7 @@
       const panic = id === 'panic';
       const on = navOn(id);
       const cls = (panic ? 'sos' : '') + (on ? ' on' : '') + (panic && isFrozen() ? ' frozen' : '');
-      const act = panic ? 'freeze' : 'go';
+      const act = 'go';
       return '<button type="button" class="' + cls + '" data-act="' + act + '" data-to="' + id + '" aria-current="' + (on ? 'page' : 'false') + '">' +
         icon(item[2]) + '<span>' + esc(item[1]) + '</span></button>';
     }).join('');
